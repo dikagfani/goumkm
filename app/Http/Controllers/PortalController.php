@@ -1,0 +1,62 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\UMKM;
+use App\Models\Kategori;
+use Illuminate\Support\Facades\Session;
+
+class PortalController extends Controller
+{
+    public function index()
+    {
+        // Hanya tampilkan UMKM yang sudah terverifikasi
+        $umkms = UMKM::where('status_verifikasi', 'terverifikasi')
+            ->with(['kategori', 'fotoUmkms'])
+            ->latest()
+            ->paginate(12);
+
+        $kategoris = Kategori::all();
+
+        return view('portal.index', compact('umkms', 'kategoris'));
+    }
+
+    public function detail($id)
+    {
+        $umkm = UMKM::where('id_umkm', $id)
+            ->where('status_verifikasi', 'terverifikasi')
+            ->with(['kategori', 'fotoUmkms'])
+            ->firstOrFail();
+
+        // Cek apakah user sudah login sebagai UMKM
+        $isUMKM = Session::has('user_id') && Session::get('role') === 'umkm';
+
+        return view('portal.detail', compact('umkm', 'isUMKM'));
+    }
+
+    public function layanan()
+    {
+        // Daftar layanan UMKMGo (edit logo, katalog, dll)
+        $layanan = [
+            [
+                'nama' => 'Jasa Edit Logo',
+                'deskripsi' => 'Desain logo profesional untuk usaha Anda',
+                'harga' => 'Mulai dari Rp 150.000'
+            ],
+            [
+                'nama' => 'Pembuatan Katalog Digital',
+                'deskripsi' => 'Katalog produk digital yang menarik',
+                'harga' => 'Mulai dari Rp 200.000'
+            ],
+            [
+                'nama' => 'Premium Listing',
+                'deskripsi' => 'Tampilkan UMKM Anda di posisi paling atas',
+                'harga' => 'Rp 50.000/bulan'
+            ]
+        ];
+
+        $isUMKM = Session::has('user_id') && Session::get('role') === 'umkm';
+
+        return view('portal.layanan', compact('layanan', 'isUMKM'));
+    }
+}
