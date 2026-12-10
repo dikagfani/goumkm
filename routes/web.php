@@ -18,3 +18,19 @@ Route::get('/register', [AuthController::class, 'showRegister'])->name('register
 Route::post('/register', [AuthController::class, 'register']);
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
+// Dashboard UMKM (Akses: UMKM saja)
+Route::middleware(['umkm'])->group(function () {
+    Route::get('/umkm/dashboard', [UMKMController::class, 'dashboard'])->name('umkm.dashboard');
+    Route::get('/umkm/daftar-umkm', [UMKMController::class, 'create'])->name('umkm.create');
+    Route::post('/umkm/daftar-umkm', [UMKMController::class, 'store'])->name('umkm.store');
+    Route::get('/umkm/edit-profil', [UMKMController::class, 'edit'])->name('umkm.edit');
+    Route::put('/umkm/edit-profil', [UMKMController::class, 'update'])->name('umkm.update');
+});
+
+// Dashboard Admin (Akses: Admin saja)
+Route::middleware(['admin'])->group(function () {
+    Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::get('/admin/verifikasi-umkm', [AdminController::class, 'verifikasiUMKM'])->name('admin.verifikasi.umkm');
+    Route::post('/admin/verifikasi-umkm/{id}/approve', [AdminController::class, 'approveUMKM'])->name('admin.approve.umkm');
+    Route::post('/admin/verifikasi-umkm/{id}/reject', [AdminController::class, 'rejectUMKM'])->name('admin.reject.umkm');
+});
