@@ -12,7 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('pembayarans', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_pembayaran');
+            $table->foreignId('id_langganan')->constrained('langganans', 'id_langganan')->onDelete('cascade');
+            $table->date('tanggal_pembayaran');
+            $table->decimal('jumlah_pembayaran', 12, 2);
+            $table->string('bukti_pembayaran', 255); // path file
+            $table->enum('status_pembayaran', ['menunggu', 'berhasil', 'ditolak'])->default('menunggu');
             $table->timestamps();
         });
     }

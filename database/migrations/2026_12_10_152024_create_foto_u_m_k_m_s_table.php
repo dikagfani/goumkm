@@ -11,12 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('foto_u_m_k_m_s', function (Blueprint $table) {
-            $table->id();
+        Schema::create('foto_umkms', function (Blueprint $table) {
+            $table->id('id_foto');
+            $table->foreignId('id_umkm')->constrained('umkms', 'id_umkm')->onDelete('cascade');
+            $table->string('nama_file', 255);
+            $table->string('keterangan', 255)->nullable();
             $table->timestamps();
         });
     }
-
     /**
      * Reverse the migrations.
      */

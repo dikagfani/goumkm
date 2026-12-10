@@ -12,11 +12,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('langganans', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_langganan');
+            $table->foreignId('id_umkm')->constrained('umkms', 'id_umkm')->onDelete('cascade');
+            $table->foreignId('id_paket')->constrained('paket_langganans', 'id_paket')->onDelete('cascade');
+            $table->date('tanggal_mulai');
+            $table->date('tanggal_berakhir');
+            $table->enum('status_langganan', ['menunggu', 'aktif', 'berakhir'])->default('menunggu');
             $table->timestamps();
         });
     }
-
     /**
      * Reverse the migrations.
      */

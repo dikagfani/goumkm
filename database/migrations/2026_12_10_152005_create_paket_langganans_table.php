@@ -12,7 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('paket_langganans', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_paket');
+            $table->string('nama_paket', 100);
+            $table->decimal('harga', 12, 2);
+            $table->integer('durasi'); // dalam bulan
+            $table->enum('status_paket', ['aktif', 'nonaktif'])->default('aktif');
             $table->timestamps();
         });
     }
