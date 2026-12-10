@@ -12,6 +12,7 @@ class PortalController extends Controller
     {
         // Hanya tampilkan UMKM yang sudah terverifikasi
         $umkms = UMKM::where('status_verifikasi', 'terverifikasi')
+            ->when(request('kategori'), fn($q) => $q->where('id_kategori', request('kategori')))
             ->with(['kategori', 'fotoUmkms'])
             ->latest()
             ->paginate(12);

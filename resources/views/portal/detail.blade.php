@@ -1,0 +1,49 @@
+@extends('layouts.app')
+
+@section('title', $umkm->nama_umkm . ' — UMKMGo')
+
+@section('content')
+@php
+$wa = $umkm->no_whatsapp ? preg_replace('/[^0-9]/', '', $umkm->no_whatsapp) : null;
+if ($wa && str_starts_with($wa, '0')) $wa = '62' . substr($wa, 1);
+@endphp
+
+<div class="max-w-4xl mx-auto px-4 py-10">
+  <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+    <div class="h-64 bg-gray-200">
+      @if ($umkm->fotoUmkms->isNotEmpty())
+      <img src="{{ asset('uploads/foto/' . $umkm->fotoUmkms->first()->nama_file) }}"
+        class="w-full h-full object-cover">
+      @endif
+    </div>
+
+    <div class="p-6">
+      <span class="text-xs bg-indigo-100 text-indigo-600 px-2 py-1 rounded-full">
+        {{ $umkm->kategori->nama_kategori ?? 'Umum' }}
+      </span>
+      <h1 class="text-3xl font-bold mt-3">{{ $umkm->nama_umkm }}</h1>
+      <p class="text-gray-600 mt-3 whitespace-pre-line">{{ $umkm->deskripsi }}</p>
+
+      <div class="mt-5 space-y-2 text-gray-700">
+        @if ($umkm->alamat) <p>📍 {{ $umkm->alamat }}</p> @endif
+        @if ($umkm->instagram)
+        <p>📸 <a href="https://instagram.com/{{ $umkm->instagram }}" target="_blank"
+            class="text-pink-600 hover:underline">@{{ $umkm->instagram }}</a></p>
+        @endif
+      </div>
+
+      {{-- INTEGRASI INT-06: tautan keluar WA --}}
+      <div class="mt-8 flex gap-3">
+        @if ($wa)
+        <a href="https://wa.me/{{ $wa }}?text={{ urlencode('Halo ' . $umkm->nama_umkm . ', saya menemukan usaha Anda di UMKMGo!') }}"
+          target="_blank"
+          class="bg-green-500 hover:bg-green-600 text-white px-5 py-2.5 rounded-lg font-medium">
+          💬 Chat via WhatsApp
+        </a>
+        @endif
+        <a href="{{ route('home') }}" class="border px-5 py-2.5 rounded-lg hover:bg-gray-100">← Kembali</a>
+      </div>
+    </div>
+  </div>
+</div>
+@endsection
