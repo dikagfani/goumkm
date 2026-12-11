@@ -3,32 +3,30 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use App\Models\UMKM;
 use App\Models\Kategori;
 use App\Models\Langganan;
 use App\Models\Pembayaran;
+use Carbon\Carbon;
 
 class AdminController extends Controller
 {
-    /**
-     * Dashboard Admin: statistik umum
-     */
+    // ── DASHBOARD ADMIN ──────────────────────────────────────
     public function index()
     {
         $stats = [
-            'total_umkm'        => UMKM::count(),
-            'umkm_menunggu'     => UMKM::where('status_verifikasi', 'menunggu')->count(),
+            'total_umkm'         => UMKM::count(),
+            'umkm_menunggu'      => UMKM::where('status_verifikasi', 'menunggu')->count(),
             'umkm_terverifikasi' => UMKM::where('status_verifikasi', 'terverifikasi')->count(),
-            'total_kategori'    => Kategori::count(),
-            'bayar_menunggu'    => Pembayaran::where('status_pembayaran', 'menunggu')->count(),
+            'total_kategori'     => Kategori::count(),
+            'bayar_menunggu'     => Pembayaran::where('status_pembayaran', 'menunggu')->count(),
         ];
 
         return view('admin.dashboard', compact('stats'));
     }
 
-    /**
-     * List UMKM yang menunggu verifikasi
-     */
+    // ── VERIFIKASI UMKM (T06) ────────────────────────────────
     public function verifikasiUMKM()
     {
         $umkms = UMKM::where('status_verifikasi', 'menunggu')
@@ -39,9 +37,6 @@ class AdminController extends Controller
         return view('admin.verifikasi-umkm', compact('umkms'));
     }
 
-    /**
-     * Approve UMKM
-     */
     public function approveUMKM($id)
     {
         $umkm = UMKM::findOrFail($id);
@@ -51,9 +46,6 @@ class AdminController extends Controller
             ->with('success', "UMKM '{$umkm->nama_umkm}' berhasil diverifikasi!");
     }
 
-    /**
-     * Reject UMKM
-     */
     public function rejectUMKM($id)
     {
         $umkm = UMKM::findOrFail($id);
@@ -63,6 +55,7 @@ class AdminController extends Controller
             ->with('error', "UMKM '{$umkm->nama_umkm}' ditolak.");
     }
 
+    // ── VERIFIKASI PEMBAYARAN (T05) ──────────────────────────
     public function verifikasiPembayaran()
     {
         $pembayarans = Pembayaran::where('status_pembayaran', 'menunggu')
@@ -75,17 +68,19 @@ class AdminController extends Controller
 
     public function approvePembayaran($id)
     {
-        $pembayaran = Pembayaran::with('langganan')->findOrFail($id);
+        $pembayaran = Pembayaran::with('langganan.paketLangganan')->findOrFail($id);
         $langganan  = $pembayaran->langganan;
         $paket      = $langganan->paketLangganan;
 
-        \Illuminate\Support\Facades\DB::transaction(function () use ($pembayaran, $langganan, $paket) {
+        // ⬇️ Hitung tanggal di LUAR closure agar bisa dipakai di pesan sukses
+        $mulai = Carbon::today();
+        $akhir = $mulai->copy()->addMonths($paket->durasi);
+
+        DB::transaction(function () use ($pembayaran, $langganan, $mulai, $akhir) {
             // 1. Tandai pembayaran berhasil
             $pembayaran->update(['status_pembayaran' => 'berhasil']);
 
-            // 2. Aktifkan langganan & hitung tanggal berakhir dari durasi paket
-            $mulai = \Carbon\Carbon::today();
-            $akhir = $mulai->copy()->addMonths($paket->durasi);
+            // 2. Aktifkan langganan dengan tanggal yang sudah dihitung
             $langganan->update([
                 'tanggal_mulai'    => $mulai,
                 'tanggal_berakhir' => $akhir,
@@ -93,9 +88,8 @@ class AdminController extends Controller
             ]);
         });
 
-        return back()->with('success', "Langganan '{$langganan->umkm->nama_umkm}' aktif sampai {$akhir->format('d M Y')}.");
+        return back()->with('success', "Langganan '{$langganan->umkm->nama_umkm}' aktif sampai " . $akhir->format('d M Y'));
     }
-
     public function rejectPembayaran($id)
     {
         $pembayaran = Pembayaran::findOrFail($id);

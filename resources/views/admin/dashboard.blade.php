@@ -44,6 +44,14 @@
       <h3 class="font-bold">Verifikasi UMKM</h3>
       <p class="text-sm text-gray-500 mt-1">Approve/reject pendaftaran UMKM baru</p>
     </a>
+    <a href="{{ route('admin.verifikasi.pembayaran') }}"
+      class="bg-white rounded-2xl shadow-sm p-6 hover:shadow-md transition block {{ $stats['bayar_menunggu']>0?'border-2 border-red-300':'' }}">
+      <div class="text-3xl mb-2">💳</div>
+      <h3 class="font-bold">Verifikasi Pembayaran</h3>
+      <p class="text-sm text-gray-500 mt-1">
+        {{ $stats['bayar_menunggu'] }} pembayaran menunggu konfirmasi
+      </p>
+    </a>
     <a href="#" class="bg-white rounded-2xl shadow-sm p-6 hover:shadow-md transition block opacity-60 cursor-not-allowed">
       <div class="text-3xl mb-2">📦</div>
       <h3 class="font-bold">Kelola Paket</h3>
