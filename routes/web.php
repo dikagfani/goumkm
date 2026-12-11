@@ -6,6 +6,7 @@ use App\Http\Controllers\PortalController;
 use App\Http\Controllers\UMKMController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\LanggananController;
+use App\Http\Controllers\KategoriController;
 
 // Portal Publik (Akses: Semua)
 Route::get('/', [PortalController::class, 'index'])->name('home');
@@ -37,10 +38,21 @@ Route::middleware(['umkm'])->group(function () {
 // Dashboard Admin (Akses: Admin saja)
 Route::middleware(['admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
-    Route::get('/admin/verifikasi-umkm', [AdminController::class, 'verifikasiUMKM'])->name('admin.verifikasi.umkm');
+
+    // Kelola UMKM
+    Route::get('/admin/kelola-umkm', [AdminController::class, 'kelolaUMKM'])->name('admin.kelola.umkm');
+    Route::get('/admin/kelola-umkm/{id}', [AdminController::class, 'detailUMKM'])->name('admin.kelola.umkm.detail');
     Route::post('/admin/verifikasi-umkm/{id}/approve', [AdminController::class, 'approveUMKM'])->name('admin.approve.umkm');
     Route::post('/admin/verifikasi-umkm/{id}/reject', [AdminController::class, 'rejectUMKM'])->name('admin.reject.umkm');
+
+    // Verifikasi Pembayaran
     Route::get('/admin/verifikasi-pembayaran', [AdminController::class, 'verifikasiPembayaran'])->name('admin.verifikasi.pembayaran');
     Route::post('/admin/verifikasi-pembayaran/{id}/approve', [AdminController::class, 'approvePembayaran'])->name('admin.approve.pembayaran');
     Route::post('/admin/verifikasi-pembayaran/{id}/reject', [AdminController::class, 'rejectPembayaran'])->name('admin.reject.pembayaran');
+
+    // Kategori
+    Route::get('/admin/kategori', [KategoriController::class, 'index'])->name('admin.kategori');
+    Route::post('/admin/kategori', [KategoriController::class, 'store'])->name('admin.kategori.store');
+    Route::put('/admin/kategori/{id}', [KategoriController::class, 'update'])->name('admin.kategori.update');
+    Route::delete('/admin/kategori/{id}', [KategoriController::class, 'destroy'])->name('admin.kategori.destroy');
 });
