@@ -9,10 +9,10 @@ use Illuminate\Support\Facades\Session;
 
 class PortalController extends Controller
 {
-    // ── LANDING PAGE (Beranda) ─────────────────────────────
+    // LANDING PAGE (Beranda)
     public function index()
     {
-        // 6 kategori teratas (berdasarkan jumlah UMKM)
+        // 6 kategori teratas
         $kategoris = Kategori::withCount('umkms')
             ->orderByDesc('umkms_count')
             ->limit(6)
@@ -33,6 +33,14 @@ class PortalController extends Controller
                 ->where('tanggal_berakhir', '>=', $today)
                 ->exists();
         });
+
+        $umkmsTerbaru = $umkmsTerbaru->sort(function ($a, $b) {
+            if ($a->is_premium === $b->is_premium) {
+                return $b->created_at <=> $a->created_at;
+            }
+
+            return $b->is_premium <=> $a->is_premium;
+        })->values();
 
         // 2 layanan unggulan (ambil dari config, index 0 & 2 = Edit Logo & Premium)
         $layananUnggulan = collect(config('umkmgo.deskripsi_layanan'))
@@ -70,9 +78,14 @@ class PortalController extends Controller
                 ->exists();
         });
 
-        $umkms = $umkms->sortByDesc('is_premium')
-            ->sortByDesc('created_at')
-            ->values();
+        $umkms = $umkms->sort(function ($a, $b) {
+            if ($a->is_premium === $b->is_premium) {
+                return $b->created_at <=> $a->created_at;
+            }
+
+            return $b->is_premium <=> $a->is_premium;
+        })->values();
+
 
         $perPage = 16;
         $currentPage = \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();
