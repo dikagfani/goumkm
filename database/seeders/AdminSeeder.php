@@ -16,21 +16,13 @@ class AdminSeeder extends Seeder
         User::create([
             'nama'     => 'Admin UMKMGo',
             'email'    => 'admin@umkmgo.com',
-            'password' => Hash::make('admin123'),
+            'password' => Hash::make('adminadmin'),
             'role'     => 'admin',
             'created_at' => now(),
         ]);
 
-        // 2. Buat akun UMKM dummy
-        User::create([
-            'nama'     => 'Budi Santoso',
-            'email'    => 'umkm@umkmgo.com',
-            'password' => Hash::make('umkm123'),
-            'role'     => 'umkm',
-            'created_at' => now(),
-        ]);
 
-        // 3. Seed Kategori
+        // 2. Seed Kategori
         $kategoris = [
             ['nama_kategori' => 'Kuliner',      'deskripsi' => 'Usaha makanan dan minuman'],
             ['nama_kategori' => 'Fashion',      'deskripsi' => 'Pakaian dan aksesoris'],
@@ -42,7 +34,7 @@ class AdminSeeder extends Seeder
             Kategori::create($k);
         }
 
-        // 4. Seed Paket Premium
+        // 3. Seed Paket Premium
         PaketLangganan::create([
             'nama_paket'  => 'Premium Bulanan',
             'harga'       => 50000,
