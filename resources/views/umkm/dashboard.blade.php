@@ -33,7 +33,7 @@
     </span>
     <p class="text-sm text-gray-600 mt-3">
       <strong>{{ $langgananAktif->paketLangganan->nama_paket }}</strong><br>
-      Berlaku s/d {{ Carbon::parse($langgananAktif->tanggal_berakhir)->format('d M Y') }}
+      Berlaku s/d {{ \Carbon\Carbon::parse($langgananAktif->tanggal_berakhir)->format('d M Y') }}
     </p>
     @else
     <span class="inline-block px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-gray-600 border border-gray-300">

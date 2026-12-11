@@ -7,7 +7,7 @@
 {{-- SUDAH LANGGANAN AKTIF — tampilkan perpanjang --}}
 <div class="bg-green-50 border border-green-300 rounded-xl p-4 mb-6">
   <p class="text-green-700 font-medium">✅ Langganan Anda aktif: <strong>{{ $langgananAktif->paketLangganan->nama_paket }}</strong></p>
-  <p class="text-sm text-green-600">Berlaku s/d {{ Carbon::parse($langgananAktif->tanggal_berakhir)->format('d M Y') }}</p>
+  <p class="text-sm text-green-600">Berlaku s/d {{ \Carbon\Carbon::parse($langgananAktif->tanggal_berakhir)->format('d M Y') }}</p>
 </div>
 
 <h2 class="text-lg font-bold mb-4 text-maroon-800">Perpanjang Langganan</h2>
