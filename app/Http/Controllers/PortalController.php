@@ -10,21 +10,43 @@ class PortalController extends Controller
 {
     public function index()
     {
-        // Hanya tampilkan UMKM yang sudah terverifikasi
-        $umkms = UMKM::where('status_verifikasi', 'terverifikasi')
-            ->when(request('kategori'), fn($q) => $q->where('id_kategori', request('kategori')))
-            ->with(['kategori', 'fotoUmkms'])
-            ->leftJoin('langganans', function ($join) {
-                $join->on('umkms.id_umkm', '=', 'langganans.id_umkm')
-                    ->where('langganans.status_langganan', '=', 'aktif')
-                    ->where('langganans.tanggal_berakhir', '>=', \Carbon\Carbon::today());
-            })
-            ->select('umkms.*', \Illuminate\Support\Facades\DB::raw('CASE WHEN langganans.id_langganan IS NOT NULL THEN 1 ELSE 0 END as is_premium'))
-            ->orderByDesc('is_premium')   // ⬅️ Premium di atas
-            ->orderByDesc('umkms.created_at')
-            ->paginate(12);
+        // 1. Ambil UMKM terverifikasi (filter kategori jika ada)
+        $query = UMKM::where('status_verifikasi', 'terverifikasi')
+            ->with(['kategori', 'fotoUmkms']);
 
-        $kategoris = Kategori::all();
+        if (request('kategori')) {
+            $query->where('id_kategori', request('kategori'));
+        }
+
+        $umkms = $query->latest()->get();
+
+        // 2. Tandai yang premium (ada langganan aktif yang belum expired)
+        $today = \Carbon\Carbon::today();
+        $umkms->each(function ($umkm) use ($today) {
+            $umkm->is_premium = $umkm->langganans()
+                ->where('status_langganan', 'aktif')
+                ->where('tanggal_berakhir', '>=', $today)
+                ->exists();
+        });
+
+        // 3. Urutkan: premium di atas, lalu berdasarkan created_at
+        $umkms = $umkms->sortByDesc('is_premium')
+            ->sortByDesc('created_at')
+            ->values();
+
+        // 4. Paginate manual (karena sudah di-sort di collection)
+        $perPage = 12;
+        $currentPage = \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();
+        $currentItems = $umkms->slice(($currentPage - 1) * $perPage, $perPage)->values();
+        $umkms = new \Illuminate\Pagination\LengthAwarePaginator(
+            $currentItems,
+            $umkms->count(),
+            $perPage,
+            $currentPage,
+            ['path' => request()->url(), 'query' => request()->query()]
+        );
+
+        $kategoris = \App\Models\Kategori::all();
 
         return view('portal.index', compact('umkms', 'kategoris'));
     }
