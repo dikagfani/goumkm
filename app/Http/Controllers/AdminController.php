@@ -19,6 +19,7 @@ class AdminController extends Controller
             'total_umkm'         => UMKM::count(),
             'umkm_menunggu'      => UMKM::where('status_verifikasi', 'menunggu')->count(),
             'umkm_terverifikasi' => UMKM::where('status_verifikasi', 'terverifikasi')->count(),
+            'umkm_ditolak'       => UMKM::where('status_verifikasi', 'ditolak')->count(),
             'total_kategori'     => Kategori::count(),
             'bayar_menunggu'     => Pembayaran::where('status_pembayaran', 'menunggu')->count(),
         ];
