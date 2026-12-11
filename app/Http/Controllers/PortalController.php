@@ -10,34 +10,37 @@ class PortalController extends Controller
 {
     public function index()
     {
-        // 1. Ambil UMKM terverifikasi (filter kategori jika ada)
+        // 1. Ambil semua UMKM yang sudah terverifikasi
         $query = UMKM::where('status_verifikasi', 'terverifikasi')
             ->with(['kategori', 'fotoUmkms']);
 
+        // Filter kategori jika user klik kategori di beranda
         if (request('kategori')) {
             $query->where('id_kategori', request('kategori'));
         }
 
         $umkms = $query->latest()->get();
 
-        // 2. Tandai yang premium (ada langganan aktif yang belum expired)
+        // 2. Beri "tanda" (flag) untuk yang berlangganan aktif
         $today = \Carbon\Carbon::today();
         $umkms->each(function ($umkm) use ($today) {
+            // Cek apakah UMKM ini punya langganan yang statusnya 'aktif' dan belum expired
             $umkm->is_premium = $umkm->langganans()
                 ->where('status_langganan', 'aktif')
                 ->where('tanggal_berakhir', '>=', $today)
                 ->exists();
         });
 
-        // 3. Urutkan: premium di atas, lalu berdasarkan created_at
+        // 3. Urutkan: yang is_premium = true ditaruh paling atas!
         $umkms = $umkms->sortByDesc('is_premium')
             ->sortByDesc('created_at')
             ->values();
 
-        // 4. Paginate manual (karena sudah di-sort di collection)
+        // 4. Bagi menjadi halaman (paginate)
         $perPage = 12;
         $currentPage = \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();
         $currentItems = $umkms->slice(($currentPage - 1) * $perPage, $perPage)->values();
+
         $umkms = new \Illuminate\Pagination\LengthAwarePaginator(
             $currentItems,
             $umkms->count(),
