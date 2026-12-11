@@ -10,37 +10,43 @@ class PortalController extends Controller
 {
     public function index()
     {
-        // 1. Ambil semua UMKM yang sudah terverifikasi
         $query = UMKM::where('status_verifikasi', 'terverifikasi')
             ->with(['kategori', 'fotoUmkms']);
 
-        // Filter kategori jika user klik kategori di beranda
+        // Filter kategori
         if (request('kategori')) {
             $query->where('id_kategori', request('kategori'));
         }
 
+        // Filter search
+        if (request('search')) {
+            $search = request('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('nama_umkm', 'like', "%{$search}%")
+                    ->orWhere('deskripsi', 'like', "%{$search}%");
+            });
+        }
+
         $umkms = $query->latest()->get();
 
-        // 2. Beri "tanda" (flag) untuk yang berlangganan aktif
+        // Tandai premium
         $today = \Carbon\Carbon::today();
         $umkms->each(function ($umkm) use ($today) {
-            // Cek apakah UMKM ini punya langganan yang statusnya 'aktif' dan belum expired
             $umkm->is_premium = $umkm->langganans()
                 ->where('status_langganan', 'aktif')
                 ->where('tanggal_berakhir', '>=', $today)
                 ->exists();
         });
 
-        // 3. Urutkan: yang is_premium = true ditaruh paling atas!
+        // Sortir: premium di atas
         $umkms = $umkms->sortByDesc('is_premium')
             ->sortByDesc('created_at')
             ->values();
 
-        // 4. Bagi menjadi halaman (paginate)
-        $perPage = 12;
+        // Paginate
+        $perPage = 16; // 4 kolom x 4 baris
         $currentPage = \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();
         $currentItems = $umkms->slice(($currentPage - 1) * $perPage, $perPage)->values();
-
         $umkms = new \Illuminate\Pagination\LengthAwarePaginator(
             $currentItems,
             $umkms->count(),
