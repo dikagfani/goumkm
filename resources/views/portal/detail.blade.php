@@ -21,6 +21,17 @@ if ($wa && str_starts_with($wa, '0')) $wa = '62' . substr($wa, 1);
       <span class="text-xs bg-indigo-100 text-indigo-600 px-2 py-1 rounded-full">
         {{ $umkm->kategori->nama_kategori ?? 'Umum' }}
       </span>
+      @php
+      $isPremium = \App\Models\Langganan::where('id_umkm', $umkm->id_umkm)
+      ->where('status_langganan', 'aktif')
+      ->where('tanggal_berakhir', '>=', \Carbon\Carbon::today())
+      ->exists();
+      @endphp
+      @if ($isPremium)
+      <span class="inline-flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-orange-400 text-white text-xs font-bold px-3 py-1 rounded-full">
+        ⭐ UMKM PREMIUM
+      </span>
+      @endif
       <h1 class="text-3xl font-bold mt-3">{{ $umkm->nama_umkm }}</h1>
       <p class="text-gray-600 mt-3 whitespace-pre-line">{{ $umkm->deskripsi }}</p>
 
