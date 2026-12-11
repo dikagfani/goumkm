@@ -2,23 +2,56 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
 use App\Models\UMKM;
 use App\Models\Kategori;
 use Illuminate\Support\Facades\Session;
 
 class PortalController extends Controller
 {
+    // ── LANDING PAGE (Beranda) ─────────────────────────────
     public function index()
+    {
+        // 6 kategori teratas (berdasarkan jumlah UMKM)
+        $kategoris = Kategori::withCount('umkms')
+            ->orderByDesc('umkms_count')
+            ->limit(6)
+            ->get();
+
+        // 3 UMKM terverifikasi terbaru (untuk section "UMKM Terbaru")
+        $umkmsTerbaru = UMKM::where('status_verifikasi', 'terverifikasi')
+            ->with(['kategori', 'fotoUmkms'])
+            ->latest()
+            ->limit(3)
+            ->get();
+
+        // Tandai premium
+        $today = \Carbon\Carbon::today();
+        $umkmsTerbaru->each(function ($umkm) use ($today) {
+            $umkm->is_premium = $umkm->langganans()
+                ->where('status_langganan', 'aktif')
+                ->where('tanggal_berakhir', '>=', $today)
+                ->exists();
+        });
+
+        // 2 layanan unggulan (ambil dari config, index 0 & 2 = Edit Logo & Premium)
+        $layananUnggulan = collect(config('umkmgo.deskripsi_layanan'))
+            ->only([0, 2])
+            ->values();
+
+        return view('portal.index', compact('kategoris', 'umkmsTerbaru', 'layananUnggulan'));
+    }
+
+    // ── KATALOG UMKM (dengan search & filter) ──────────────
+    public function katalog()
     {
         $query = UMKM::where('status_verifikasi', 'terverifikasi')
             ->with(['kategori', 'fotoUmkms']);
 
-        // Filter kategori
         if (request('kategori')) {
             $query->where('id_kategori', request('kategori'));
         }
 
-        // Filter search
         if (request('search')) {
             $search = request('search');
             $query->where(function ($q) use ($search) {
@@ -29,7 +62,6 @@ class PortalController extends Controller
 
         $umkms = $query->latest()->get();
 
-        // Tandai premium
         $today = \Carbon\Carbon::today();
         $umkms->each(function ($umkm) use ($today) {
             $umkm->is_premium = $umkm->langganans()
@@ -38,13 +70,11 @@ class PortalController extends Controller
                 ->exists();
         });
 
-        // Sortir: premium di atas
         $umkms = $umkms->sortByDesc('is_premium')
             ->sortByDesc('created_at')
             ->values();
 
-        // Paginate
-        $perPage = 16; // 4 kolom x 4 baris
+        $perPage = 16;
         $currentPage = \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();
         $currentItems = $umkms->slice(($currentPage - 1) * $perPage, $perPage)->values();
         $umkms = new \Illuminate\Pagination\LengthAwarePaginator(
@@ -55,11 +85,12 @@ class PortalController extends Controller
             ['path' => request()->url(), 'query' => request()->query()]
         );
 
-        $kategoris = \App\Models\Kategori::all();
+        $kategoris = Kategori::all();
 
-        return view('portal.index', compact('umkms', 'kategoris'));
+        return view('portal.katalog', compact('umkms', 'kategoris'));
     }
 
+    // ── DETAIL UMKM ────────────────────────────────────────
     public function detail($id)
     {
         $umkm = UMKM::where('id_umkm', $id)
@@ -67,33 +98,15 @@ class PortalController extends Controller
             ->with(['kategori', 'fotoUmkms'])
             ->firstOrFail();
 
-        // Cek apakah user sudah login sebagai UMKM
         $isUMKM = Session::has('user_id') && Session::get('role') === 'umkm';
 
         return view('portal.detail', compact('umkm', 'isUMKM'));
     }
 
+    // ── LAYANAN (dengan modal popup) ───────────────────────
     public function layanan()
     {
-        // Daftar layanan UMKMGo (edit logo, katalog, dll)
-        $layanan = [
-            [
-                'nama' => 'Jasa Edit Logo',
-                'deskripsi' => 'Desain logo profesional untuk usaha Anda',
-                'harga' => 'Mulai dari Rp 150.000'
-            ],
-            [
-                'nama' => 'Pembuatan Katalog Digital',
-                'deskripsi' => 'Katalog produk digital yang menarik',
-                'harga' => 'Mulai dari Rp 200.000'
-            ],
-            [
-                'nama' => 'Premium Listing',
-                'deskripsi' => 'Tampilkan UMKM Anda di posisi paling atas',
-                'harga' => 'Rp 50.000/bulan'
-            ]
-        ];
-
+        $layanan = config('umkmgo.deskripsi_layanan');
         $isUMKM = Session::has('user_id') && Session::get('role') === 'umkm';
 
         return view('portal.layanan', compact('layanan', 'isUMKM'));
