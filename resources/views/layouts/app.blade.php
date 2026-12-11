@@ -59,7 +59,9 @@
         @else
         <a href="{{ route('umkm.dashboard') }}" class="bg-maroon-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-maroon-800 transition">Dashboard</a>
         @endif
-        <a href="{{ route('logout') }}" class="text-red-600 hover:underline text-sm">Logout</a>
+        <a href="{{ route('logout') }}" class="bg-red-50 text-red-600 hover:bg-red-100 px-4 py-2 rounded-lg text-sm font-medium transition">
+          Logout
+        </a>
         @else
         {{-- Tombol untuk Pengunjung (Belum Login) --}}
         <a href="{{ route('login') }}" class="text-maroon-700 font-semibold hover:underline px-2 py-2">

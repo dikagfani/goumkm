@@ -43,7 +43,7 @@
     <div class="p-6 border-b border-gray-200">
       <a href="{{ route('home') }}" class="block group">
         <div class="bg-maroon-700 group-hover:bg-maroon-800 text-white font-bold px-6 py-3 rounded-full text-center transition">
-          UMKMGo
+          Kembali ke Beranda
         </div>
       </a>
     </div>
@@ -51,25 +51,25 @@
     <nav class="flex-1 p-4 space-y-2">
       <a href="{{ route('umkm.dashboard') }}"
         class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('umkm.dashboard') ? 'bg-maroon-700 text-white' : 'text-gray-700 hover:bg-gray-100' }}">
-        <span>📊</span> Ringkasan
+        <span>|</span> Ringkasan
       </a>
       <a href="{{ route('umkm.profil') }}"
         class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('umkm.profil') ? 'bg-maroon-700 text-white' : 'text-gray-700 hover:bg-gray-100' }}">
-        <span>🏪</span> Profil UMKM
+        <span>|</span> Profil UMKM
       </a>
       <a href="{{ route('umkm.galeri') }}"
         class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('umkm.galeri') ? 'bg-maroon-700 text-white' : 'text-gray-700 hover:bg-gray-100' }}">
-        <span>🖼️</span> Galeri Foto
+        <span>|</span> Galeri Foto
       </a>
       <a href="{{ route('umkm.langganan') }}"
         class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('umkm.langganan') ? 'bg-maroon-700 text-white' : 'text-gray-700 hover:bg-gray-100' }}">
-        <span>⭐</span> Langganan
+        <span>|</span> Langganan
       </a>
     </nav>
 
     <div class="p-4 border-t border-gray-200">
       <a href="{{ route('logout') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-red-600 hover:bg-red-50">
-        <span>🚪</span> Logout
+        <span>|</span> Logout
       </a>
     </div>
   </aside>
@@ -79,7 +79,10 @@
     <header class="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between">
       <h1 class="text-xl font-bold text-gray-800">@yield('page_title', 'Dashboard')</h1>
       <div class="flex items-center gap-2 text-gray-600">
-        <span>👤</span>
+        <span><svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+          </svg></span>
         <span class="font-medium">{{ session('nama') }}</span>
       </div>
     </header>
