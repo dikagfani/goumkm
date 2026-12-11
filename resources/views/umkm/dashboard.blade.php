@@ -65,7 +65,9 @@
   {{-- STATUS LANGGANAN PREMIUM --}}
   <div class="bg-white rounded-2xl shadow-sm p-6">
     <h3 class="font-bold text-lg mb-3">🌟 Status Langganan Premium</h3>
+
     @if ($langgananAktif)
+    {{-- Sudah aktif --}}
     <div class="bg-gradient-to-r from-yellow-100 to-orange-100 rounded-xl p-4 border border-yellow-300">
       <p class="font-semibold text-orange-700">✅ Aktif — {{ $langgananAktif->paketLangganan->nama_paket }}</p>
       <p class="text-sm text-gray-600 mt-1">
@@ -74,12 +76,18 @@
       </p>
     </div>
     @else
+    {{-- Belum berlangganan — tampilkan tombol --}}
     <div class="bg-gray-50 rounded-xl p-4">
-      <p class="text-gray-500">Anda belum berlangganan paket premium.</p>
-      <p class="text-sm text-gray-400 mt-1">Upgrade untuk tampil di posisi paling atas katalog.</p>
+      <p class="text-gray-600">Anda belum berlangganan paket premium.</p>
+      <p class="text-sm text-gray-400 mt-1 mb-3">Upgrade untuk tampil di posisi paling atas katalog UMKMGo.</p>
+      <a href="{{ route('umkm.langganan') }}"
+        class="inline-block bg-maroon-700 hover:bg-maroon-800 text-white px-5 py-2.5 rounded-lg font-medium text-sm">
+        ⭐ Langganan Sekarang
+      </a>
     </div>
     @endif
   </div>
+
   @endif
 </div>
 @endsection

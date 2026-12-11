@@ -46,11 +46,6 @@
           {{ $umkm->kategori->nama_kategori ?? 'Umum' }}
         </span>
         @if ($umkm->is_premium ?? false)
-        <span class="inline-flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-orange-400 text-white text-[10px] font-bold px-2 py-0.5 rounded-full mt-2">
-          ⭐ PREMIUM
-        </span>
-        @endif
-        @if ($umkm->is_premium ?? false)
         <span class="inline-flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-orange-400 text-white text-[10px] font-bold px-2 py-0.5 rounded-full mt-2 shadow-sm">
           ⭐ PREMIUM
         </span>
