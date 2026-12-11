@@ -73,7 +73,7 @@
         <div class="p-5 flex-1 flex flex-col">
           @if ($umkm->is_premium)
           <span class="inline-flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-orange-400 text-white text-[10px] font-bold px-2 py-0.5 rounded-full w-max mb-2">
-            ⭐ PREMIUM
+            Rekomendasi
           </span>
           @endif
           <h3 class="font-bold text-gray-900">{{ $umkm->nama_umkm }}</h3>
