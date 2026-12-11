@@ -51,7 +51,6 @@ class AuthController extends Controller
             'nama'     => 'required|string|max:100',
             'email'    => 'required|email|unique:users,email',
             'password' => 'required|min:8|confirmed',   // min 8 sesuai wireframe
-            'terms'    => 'accepted',                   // checkbox wajib
         ]);
 
         $user = User::create([

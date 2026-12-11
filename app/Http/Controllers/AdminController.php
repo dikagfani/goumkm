@@ -134,7 +134,7 @@ class AdminController extends Controller
         $user = Session::get('user_id');
         $role = Session::get('role');
 
-        // Validasi nama file: hanya izinkan karakter aman (cegah path traversal)
+        // Validasi nama file
         if (!preg_match('/^bukti_[0-9]+_[0-9]+\.(jpg|jpeg|png|pdf)$/', $filename)) {
             abort(400, 'Nama file tidak valid.');
         }
@@ -145,7 +145,7 @@ class AdminController extends Controller
             abort(404, 'Bukti tidak ditemukan.');
         }
 
-        // Cek hak akses sesuai Matriks Hak Akses (Tabel E.2)
+        // Cek hak akses
         if ($role === 'admin') {
             // Admin boleh lihat semua
         } elseif ($role === 'umkm') {
@@ -159,12 +159,11 @@ class AdminController extends Controller
         }
 
         // Serve file dari storage private
-        $path = storage_path('app/bukti/' . $filename);
+        $path = storage_path('app/private/bukti/' . $filename);
         if (!file_exists($path)) {
             abort(404, 'File fisik tidak ditemukan.');
         }
 
-        // Tentukan mime type
         $mime = str_ends_with($filename, '.pdf') ? 'application/pdf' : 'image/jpeg';
         return response()->file($path, [
             'Content-Type' => $mime,

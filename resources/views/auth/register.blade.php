@@ -33,10 +33,6 @@
       <input type="password" name="password_confirmation" required
         class="w-full bg-gray-100 border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-maroon-500 outline-none">
     </div>
-    <label class="flex items-start gap-2 text-sm text-gray-600">
-      <input type="checkbox" name="terms" value="1" class="mt-1 accent-maroon-700" required>
-      <span>Dengan membuat akun, berarti Anda menyetujui <a href="#" class="font-bold">Syarat dan Ketentuan</a> serta <a href="#" class="font-bold">Kebijakan Privasi</a> kami.</span>
-    </label>
     @if ($errors->any())<p class="text-red-600 text-sm">{{ $errors->first() }}</p>@endif
     <button class="w-full bg-maroon-700 hover:bg-maroon-800 text-white py-3 rounded-full font-semibold">Daftar</button>
   </form>
