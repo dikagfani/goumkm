@@ -41,7 +41,11 @@
   {{-- SIDEBAR --}}
   <aside class="w-64 bg-white border-r border-gray-200 flex flex-col min-h-screen">
     <div class="p-6 border-b border-gray-200">
-      <div class="bg-maroon-700 text-white font-bold px-6 py-3 rounded-full text-center">UMKMGo</div>
+      <a href="{{ route('home') }}" class="block group">
+        <div class="bg-maroon-700 group-hover:bg-maroon-800 text-white font-bold px-6 py-3 rounded-full text-center transition">
+          UMKMGo
+        </div>
+      </a>
     </div>
 
     <nav class="flex-1 p-4 space-y-2">
