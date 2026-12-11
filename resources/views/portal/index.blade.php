@@ -1,119 +1,125 @@
 @extends('layouts.app')
-@section('title', 'Beranda — UMKMGo')
+@section('title', 'UMKMGo — Pusat Digitalisasi UMKM')
 
 @section('content')
-{{-- HERO SECTION (gambar kiri, teks kanan) --}}
-<section class="bg-white py-16">
+{{-- ═══════════════════════════════════════════════════════
+     HERO SECTION
+═══════════════════════════════════════════════════════ --}}
+<section class="bg-gray-50 py-20">
   <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
-    <div class="bg-gray-200 rounded-2xl aspect-[4/3] flex items-center justify-center text-6xl order-2 md:order-1">
-      🏪
-    </div>
-    <div class="order-1 md:order-2">
-      <h1 class="text-5xl font-bold text-gray-900 leading-tight">
-        Temukan UMKM Terbaik<br>di Sekitar Anda
+    <div>
+      <h1 class="text-5xl md:text-6xl font-bold text-gray-900 leading-tight">
+        Wujudkan UMKM<br>Go Digital
       </h1>
-      <p class="text-gray-600 mt-4 leading-relaxed">
-        Katalog terkurasi & terverifikasi. Jelajahi usaha lokal, lalu pesan layanan digitalisasi untuk usaha Anda.
+      <p class="text-gray-600 mt-6 text-lg leading-relaxed">
+        Platform terintegrasi untuk mempromosikan usaha lokal dan mengakses layanan digitalisasi profesional.
       </p>
+      <div class="flex gap-3 mt-8">
+        <a href="{{ route('register') }}" class="bg-maroon-700 hover:bg-maroon-800 text-white px-6 py-3 rounded-full font-semibold transition">
+          Daftarkan UMKM
+        </a>
+        <a href="{{ route('katalog') }}" class="bg-white border border-gray-300 hover:border-maroon-700 text-gray-900 px-6 py-3 rounded-full font-semibold transition">
+          Jelajahi Katalog
+        </a>
+      </div>
+    </div>
+    <div class="bg-gray-200 rounded-2xl aspect-[4/3] flex items-center justify-center text-7xl">
+      🚀
     </div>
   </div>
 </section>
 
-{{-- SEARCH & GRID --}}
-<section class="bg-gray-50 py-16">
+{{-- ═══════════════════════════════════════════════════════
+     KATEGORI USAHA
+═══════════════════════════════════════════════════════ --}}
+<section class="py-20 bg-white">
   <div class="max-w-6xl mx-auto px-6">
-    {{-- Search Bar --}}
-    <form method="GET" action="{{ route('home') }}" class="max-w-xl mx-auto mb-8">
-      <div class="relative">
-        <input type="text" name="search" value="{{ request('search') }}"
-          placeholder="Cari UMKM"
-          class="w-full bg-white border border-gray-200 rounded-full pl-12 pr-4 py-3 focus:ring-2 focus:ring-maroon-500 outline-none">
-        <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
-      </div>
-    </form>
+    <h2 class="text-3xl font-bold text-center text-gray-900 mb-10">Kategori Usaha</h2>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      @foreach ($kategoris as $k)
+      <a href="{{ route('katalog', ['kategori' => $k->id_kategori]) }}"
+        class="bg-gray-100 hover:bg-maroon-50 hover:border-maroon-300 border border-transparent rounded-xl p-6 transition group">
+        <h3 class="font-bold text-gray-900 group-hover:text-maroon-700">{{ $k->nama_kategori }}</h3>
+        <p class="text-sm text-gray-500 mt-1 line-clamp-2">{{ $k->deskripsi ?: 'Lihat semua UMKM di kategori ini' }}</p>
+      </a>
+      @endforeach
+    </div>
+  </div>
+</section>
 
-    {{-- Filter Kategori + Pagination Arrows --}}
-    <div class="flex items-center justify-between mb-6 flex-wrap gap-4">
-      <div class="flex flex-wrap gap-2">
-        <a href="{{ route('home') }}"
-          class="px-4 py-2 rounded-full text-sm {{ !request('kategori') ? 'bg-maroon-700 text-white' : 'bg-white border hover:border-maroon-400' }}">
-          Semua
-        </a>
-        @foreach ($kategoris as $k)
-        <a href="{{ route('home', ['kategori' => $k->id_kategori]) }}"
-          class="px-4 py-2 rounded-full text-sm {{ request('kategori') == $k->id_kategori ? 'bg-maroon-700 text-white' : 'bg-white border hover:border-maroon-400' }}">
-          {{ $k->nama_kategori }}
-        </a>
-        @endforeach
-      </div>
-
-      {{-- Pagination Arrows --}}
-      <div class="flex items-center gap-2">
-        @if ($umkms->onFirstPage())
-        <span class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-300 text-gray-300 cursor-not-allowed">←</span>
-        @else
-        <a href="{{ $umkms->previousPageUrl() }}"
-          class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-300 hover:border-maroon-500 hover:text-maroon-700 transition">←</a>
-        @endif
-        @if ($umkms->hasMorePages())
-        <a href="{{ $umkms->nextPageUrl() }}"
-          class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-300 hover:border-maroon-500 hover:text-maroon-700 transition">→</a>
-        @else
-        <span class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-300 text-gray-300 cursor-not-allowed">→</span>
-        @endif
-      </div>
+{{-- ═══════════════════════════════════════════════════════
+     UMKM TERBARU
+═══════════════════════════════════════════════════════ --}}
+<section class="py-20 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-10">
+      <p class="text-gray-500 text-sm uppercase tracking-wide">Terbaru & Terverifikasi</p>
+      <h2 class="text-3xl font-bold text-gray-900 mt-1">UMKM Pilihan</h2>
     </div>
 
-    {{-- GRID UMKM (4 kolom) --}}
-    @if ($umkms->isEmpty())
-    <div class="bg-white rounded-2xl p-12 text-center text-gray-400">
-      <p>Tidak ada UMKM yang ditemukan.</p>
-    </div>
-    @else
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-      @foreach ($umkms as $umkm)
+    <div class="grid md:grid-cols-3 gap-6">
+      @foreach ($umkmsTerbaru as $umkm)
       <div class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col">
-        {{-- Foto --}}
-        <div class="aspect-square bg-gray-200 overflow-hidden">
+        <div class="aspect-[4/3] bg-gray-200 overflow-hidden">
           @if ($umkm->fotoUmkms->isNotEmpty())
           <img src="{{ asset('uploads/foto/' . $umkm->fotoUmkms->first()->nama_file) }}"
             alt="{{ $umkm->nama_umkm }}" class="w-full h-full object-cover">
           @else
-          <div class="w-full h-full flex items-center justify-center text-4xl">🏪</div>
+          <div class="w-full h-full flex items-center justify-center text-5xl">🏪</div>
           @endif
         </div>
-
-        {{-- Konten --}}
-        <div class="p-4 flex-1 flex flex-col">
-          {{-- Badge Premium --}}
-          @if ($umkm->is_premium ?? false)
-          <span class="inline-flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-orange-400 text-white text-[10px] font-bold px-2 py-0.5 rounded-full w-max mb-1">
+        <div class="p-5 flex-1 flex flex-col">
+          @if ($umkm->is_premium)
+          <span class="inline-flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-orange-400 text-white text-[10px] font-bold px-2 py-0.5 rounded-full w-max mb-2">
             ⭐ PREMIUM
           </span>
           @endif
-          <h3 class="font-bold text-gray-900 truncate">{{ $umkm->nama_umkm }}</h3>
-          <p class="text-sm text-gray-500 line-clamp-2 flex-1 mt-1">{{ $umkm->deskripsi }}</p>
+          <h3 class="font-bold text-gray-900">{{ $umkm->nama_umkm }}</h3>
+          <p class="text-sm text-gray-500 mt-1 line-clamp-2 flex-1">{{ $umkm->deskripsi }}</p>
           <a href="{{ route('umkm.detail', $umkm->id_umkm) }}"
-            class="text-maroon-700 text-sm font-semibold hover:underline mt-3 self-end">
-            Selengkapnya →
+            class="mt-4 bg-maroon-700 hover:bg-maroon-800 text-white text-sm font-semibold px-4 py-2 rounded-full self-start transition">
+            Selengkapnya
           </a>
         </div>
       </div>
       @endforeach
     </div>
 
-    {{-- Pagination Dots --}}
-    @if ($umkms->lastPage() > 1)
-    <div class="flex justify-center gap-2 mt-8">
-      @for ($i = 1; $i <= $umkms->lastPage(); $i++)
-        <a href="{{ $umkms->url($i) }}"
-          class="w-2 h-2 rounded-full {{ $i == $umkms->currentPage() ? 'bg-maroon-700' : 'bg-gray-300 hover:bg-gray-400' }}"></a>
-        @endfor
+    <div class="text-center mt-10">
+      <a href="{{ route('katalog') }}" class="inline-block text-maroon-700 font-semibold hover:underline">
+        Lihat Semua UMKM →
+      </a>
     </div>
-    @endif
-    @endif
+  </div>
+</section>
+
+{{-- ═══════════════════════════════════════════════════════
+     LAYANAN UNGGULAN
+═══════════════════════════════════════════════════════ --}}
+<section class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-10">
+      <p class="text-gray-500 text-sm uppercase tracking-wide">Untuk Pelaku UMKM</p>
+      <h2 class="text-3xl font-bold text-gray-900 mt-1">Layanan Unggulan</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      @foreach ($layananUnggulan as $layanan)
+      <div class="bg-gray-50 rounded-2xl p-8 flex flex-col md:flex-row gap-6 items-start">
+        <div class="bg-white rounded-xl aspect-square w-full md:w-48 flex items-center justify-center text-6xl flex-shrink-0">
+          {{ $layanan['emoji'] }}
+        </div>
+        <div class="flex-1">
+          <h3 class="text-2xl font-bold text-gray-900">{{ $layanan['nama'] }}</h3>
+          <p class="text-gray-600 mt-3 leading-relaxed">{{ $layanan['deskripsi'] }}</p>
+          <p class="font-bold text-maroon-700 mt-4">{{ $layanan['estimasi'] }}</p>
+          <a href="{{ route('layanan') }}" class="inline-block mt-4 text-maroon-700 font-semibold hover:underline">
+            Pelajari Selengkapnya →
+          </a>
+        </div>
+      </div>
+      @endforeach
+    </div>
   </div>
 </section>
 @endsection
