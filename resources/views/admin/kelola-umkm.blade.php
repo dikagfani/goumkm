@@ -23,9 +23,11 @@
       'terverifikasi' => 'bg-green-100 text-green-700',
       'menunggu' => 'bg-yellow-100 text-yellow-700',
       'ditolak' => 'bg-red-100 text-red-700',
+      default => 'bg-gray-100 text-gray-700',
       };
+      $isSelected = isset($selectedUmkm) && $selectedUmkm->id_umkm === $umkm->id_umkm;
       @endphp
-      <tr class="border-b border-gray-100 hover:bg-gray-50 cursor-pointer {{ $selectedUmkm?->id_umkm == $umkm->id_umkm ? 'bg-maroon-50' : '' }}"
+      <tr class="border-b border-gray-100 hover:bg-gray-50 cursor-pointer {{ $isSelected ? 'bg-maroon-50' : '' }}"
         onclick="window.location='{{ route('admin.kelola.umkm.detail', $umkm->id_umkm) }}'">
         <td class="py-4 font-medium">{{ $umkm->nama_umkm }}</td>
         <td class="py-4">{{ $umkm->kategori->nama_kategori ?? '-' }}</td>
@@ -33,9 +35,9 @@
         <td class="py-4">
           @if (!$langganan)
           <span class="text-gray-400">Belum Langganan</span>
-          @elseif ($pembayaran?->status_pembayaran === 'berhasil')
+          @elseif ($pembayaran && $pembayaran->status_pembayaran === 'berhasil')
           <span class="text-green-600">Lunas</span>
-          @elseif ($pembayaran?->status_pembayaran === 'menunggu')
+          @elseif ($pembayaran && $pembayaran->status_pembayaran === 'menunggu')
           <span class="text-orange-600">Menunggu</span>
           @else
           <span class="text-red-600">Ditolak</span>
@@ -57,10 +59,10 @@
 </div>
 
 {{-- DETAIL PANEL (2 Card) --}}
-@if ($selectedUmkm)
+@if (isset($selectedUmkm) && $selectedUmkm)
 @php
-$langganan = $selectedUmkm->langganans()->where('status_langganan', 'aktif')->first();
-$pembayaran = $langganan ? $langganan->pembayarans()->latest()->first() : null;
+$langSel = $selectedUmkm->langganans()->where('status_langganan', 'aktif')->first();
+$paySel = $langSel ? $langSel->pembayarans()->latest()->first() : null;
 @endphp
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
   {{-- Card Kiri: Info UMKM --}}
@@ -106,26 +108,26 @@ $pembayaran = $langganan ? $langganan->pembayarans()->latest()->first() : null;
   {{-- Card Kanan: Info Langganan + Aksi --}}
   <div class="bg-white rounded-xl shadow-sm p-6">
     <h3 class="font-bold text-lg mb-4 text-maroon-800">Status Langganan</h3>
-    @if ($langganan)
+    @if ($langSel)
     <div class="space-y-3">
       <div>
         <p class="text-xs text-gray-500">Paket</p>
-        <p class="font-medium">{{ $langganan->paketLangganan->nama_paket }}</p>
+        <p class="font-medium">{{ $langSel->paketLangganan->nama_paket }}</p>
       </div>
       <div>
         <p class="text-xs text-gray-500">Periode</p>
-        <p class="text-sm">{{ \Carbon\Carbon::parse($langganan->tanggal_mulai)->format('d M Y') }} — {{ \Carbon\Carbon::parse($langganan->tanggal_berakhir)->format('d M Y') }}</p>
+        <p class="text-sm">{{ \Carbon\Carbon::parse($langSel->tanggal_mulai)->format('d M Y') }} — {{ \Carbon\Carbon::parse($langSel->tanggal_berakhir)->format('d M Y') }}</p>
       </div>
       <div>
         <p class="text-xs text-gray-500">Status Pembayaran</p>
-        <p class="font-medium {{ $pembayaran?->status_pembayaran === 'berhasil' ? 'text-green-600' : 'text-orange-600' }}">
-          {{ ucfirst($pembayaran?->status_pembayaran ?? 'Belum Ada') }}
+        <p class="font-medium {{ ($paySel->status_pembayaran ?? '') === 'berhasil' ? 'text-green-600' : 'text-orange-600' }}">
+          {{ ucfirst($paySel->status_pembayaran ?? 'Belum Ada') }}
         </p>
       </div>
-      @if ($pembayaran && $pembayaran->status_pembayaran === 'menunggu')
+      @if ($paySel && $paySel->status_pembayaran === 'menunggu')
       <div class="pt-4 border-t border-gray-200">
         <p class="text-xs text-gray-500 mb-2">Bukti Transfer</p>
-        <a href="{{ asset('uploads/bukti/' . $pembayaran->bukti_pembayaran) }}" target="_blank"
+        <a href="{{ asset('uploads/bukti/' . $paySel->bukti_pembayaran) }}" target="_blank"
           class="block bg-gray-100 rounded-lg p-4 text-center text-sm hover:bg-gray-200">
           📄 Lihat Bukti
         </a>

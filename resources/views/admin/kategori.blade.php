@@ -6,7 +6,7 @@
 <div class="bg-white rounded-xl shadow-sm p-6">
   <div class="flex items-center justify-between mb-6">
     <h2 class="text-lg font-bold text-maroon-800">Daftar Kategori</h2>
-    <button onclick="document.getElementById('modalTambah').classList.remove('hidden')"
+    <button onclick="openModal()"
       class="bg-maroon-700 hover:bg-maroon-800 text-white px-5 py-2 rounded-full font-medium">
       + Tambah Kategori
     </button>
@@ -29,8 +29,14 @@
         <td class="py-4 text-sm text-gray-600">{{ $k->deskripsi ?: '-' }}</td>
         <td class="py-4">
           <div class="flex gap-2">
-            <button onclick="editKategori({{ $k->id_kategori }}, '{{ $k->nama_kategori }}', '{{ $k->deskripsi }}')"
-              class="text-blue-600 hover:underline text-sm">Edit</button>
+            {{-- Tombol Edit pakai data-attributes (aman dari karakter khusus) --}}
+            <button type="button"
+              class="btn-edit text-blue-600 hover:underline text-sm"
+              data-id="{{ $k->id_kategori }}"
+              data-nama="{{ $k->nama_kategori }}"
+              data-deskripsi="{{ $k->deskripsi }}">
+              Edit
+            </button>
             <form method="POST" action="{{ route('admin.kategori.destroy', $k->id_kategori) }}"
               onsubmit="return confirm('Hapus kategori ini?')">
               @csrf
@@ -50,7 +56,7 @@
 </div>
 
 {{-- Modal Tambah/Edit --}}
-<div id="modalTambah" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+<div id="modalKategori" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
   <div class="bg-white rounded-xl p-6 w-full max-w-md">
     <h3 class="text-lg font-bold mb-4" id="modalTitle">Tambah Kategori</h3>
     <form method="POST" id="formKategori">
@@ -67,7 +73,7 @@
           class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-maroon-500 outline-none"></textarea>
       </div>
       <div class="flex gap-3 justify-end">
-        <button type="button" onclick="document.getElementById('modalTambah').classList.add('hidden')"
+        <button type="button" onclick="closeModal()"
           class="px-4 py-2 rounded-lg border">Batal</button>
         <button class="bg-maroon-700 hover:bg-maroon-800 text-white px-4 py-2 rounded-lg">Simpan</button>
       </div>
@@ -76,14 +82,44 @@
 </div>
 
 <script>
-  function editKategori(id, nama, deskripsi) {
-    document.getElementById('modalTitle').textContent = 'Edit Kategori';
-    document.getElementById('methodInput').value = 'PUT';
-    document.getElementById('formKategori').action = '/admin/kategori/' + id;
-    document.getElementById('namaKategori').value = nama;
-    document.getElementById('deskripsiKategori').value = deskripsi;
-    document.getElementById('modalTambah').classList.remove('hidden');
+  const form = document.getElementById('formKategori');
+  const modal = document.getElementById('modalKategori');
+  const title = document.getElementById('modalTitle');
+  const method = document.getElementById('methodInput');
+  const namaInput = document.getElementById('namaKategori');
+  const deskInput = document.getElementById('deskripsiKategori');
+
+  function openModal() {
+    title.textContent = 'Tambah Kategori';
+    method.value = 'POST';
+    form.action = '{{ route("admin.kategori.store") }}';
+    namaInput.value = '';
+    deskInput.value = '';
+    modal.classList.remove('hidden');
   }
-  document.getElementById('formKategori').action = '{{ route("admin.kategori.store") }}';
+
+  function closeModal() {
+    modal.classList.add('hidden');
+  }
+
+  // Event delegation untuk tombol Edit
+  document.querySelectorAll('.btn-edit').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      const nama = btn.dataset.nama;
+      const desk = btn.dataset.deskripsi || '';
+      title.textContent = 'Edit Kategori';
+      method.value = 'PUT';
+      form.action = '/admin/kategori/' + id;
+      namaInput.value = nama;
+      deskInput.value = desk;
+      modal.classList.remove('hidden');
+    });
+  });
+
+  // Tutup modal kalau klik di luar
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
 </script>
 @endsection
