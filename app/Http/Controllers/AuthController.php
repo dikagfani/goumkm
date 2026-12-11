@@ -50,7 +50,8 @@ class AuthController extends Controller
         $request->validate([
             'nama' => 'required|string|max:100',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:6|confirmed'
+            'password' => 'required|min:8|confirmed',
+            'terms'    => 'accepted',
         ]);
 
         $user = User::create([
@@ -66,7 +67,8 @@ class AuthController extends Controller
             'role' => $user->role
         ]);
 
-        return redirect('/umkm/daftar-umkm')->with('success', 'Registrasi berhasil! Silakan lengkapi data UMKM Anda.');
+        return redirect()->route('umkm.create')
+            ->with('success', 'Akun dibuat! Lengkapi profil usaha Anda.');
     }
 
     public function logout()

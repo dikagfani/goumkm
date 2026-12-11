@@ -153,7 +153,7 @@ class UMKMController extends Controller
             ]);
         }
 
-        return redirect()->route('umkm.dashboard')
-            ->with('success', 'Profil diperbarui! Menunggu verifikasi ulang admin.');
+        return redirect()->route('umkm.langganan')
+            ->with('success', 'Profil UMKM tersimpan. menunggu verifikasi admin');
     }
 }
