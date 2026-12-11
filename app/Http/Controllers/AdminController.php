@@ -22,10 +22,12 @@ class AdminController extends Controller
             'umkm_ditolak'       => UMKM::where('status_verifikasi', 'ditolak')->count(),
             'total_kategori'     => Kategori::count(),
             'bayar_menunggu'     => Pembayaran::where('status_pembayaran', 'menunggu')->count(),
+            'langganan_aktif'    => Langganan::where('status_langganan', 'aktif')->count(),
         ];
 
         return view('admin.dashboard', compact('stats'));
     }
+
 
     // ── VERIFIKASI UMKM (T06) ────────────────────────────────
     public function verifikasiUMKM()
@@ -103,5 +105,18 @@ class AdminController extends Controller
         $pembayaran->langganan->update(['status_langganan' => 'ditolak']);
 
         return back()->with('error', 'Pembayaran ditolak. UMKM dapat upload ulang bukti transfer.');
+    }
+
+    public function kelolaUMKM()
+    {
+        $umkms = UMKM::with(['kategori', 'langganans.paketLangganan', 'fotoUmkms'])->latest()->get();
+        return view('admin.kelola-umkm', compact('umkms'));
+    }
+
+    public function detailUMKM($id)
+    {
+        $umkms = UMKM::with(['kategori', 'langganans.paketLangganan', 'fotoUmkms'])->latest()->get();
+        $selectedUmkm = UMKM::with(['kategori', 'langganans.paketLangganan.pembayarans', 'fotoUmkms'])->findOrFail($id);
+        return view('admin.kelola-umkm', compact('umkms', 'selectedUmkm'));
     }
 }
