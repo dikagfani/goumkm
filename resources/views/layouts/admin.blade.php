@@ -48,7 +48,7 @@
         </div>
       </a>
     </div>
-    
+
     {{-- Menu --}}
     <nav class="flex-1 p-4 space-y-2">
       <a href="{{ route('admin.dashboard') }}"
@@ -59,12 +59,15 @@
         class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.kelola.umkm*') ? 'bg-maroon-700 text-white' : 'text-gray-700 hover:bg-gray-100' }}">
         <span>🏪</span> Kelola UMKM
       </a>
+      <a href="{{ route('admin.verifikasi.pembayaran') }}"
+        class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.verifikasi.pembayaran*') ? 'bg-maroon-700 text-white' : 'text-gray-700 hover:bg-gray-100' }}">
+        <span>💳</span> Verifikasi Pembayaran
+      </a>
       <a href="{{ route('admin.kategori') }}"
         class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.kategori*') ? 'bg-maroon-700 text-white' : 'text-gray-700 hover:bg-gray-100' }}">
         <span>🏷️</span> Kategori
       </a>
     </nav>
-
     {{-- Logout --}}
     <div class="p-4 border-t border-gray-200">
       <a href="{{ route('logout') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-red-600 hover:bg-red-50">

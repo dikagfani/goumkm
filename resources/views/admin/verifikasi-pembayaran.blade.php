@@ -26,11 +26,11 @@
         <p class="text-xs text-gray-500 mb-1">Bukti Transfer</p>
         @php $ext = strtolower(pathinfo($p->bukti_pembayaran, PATHINFO_EXTENSION)); @endphp
         @if (in_array($ext, ['jpg','jpeg','png','gif']))
-        <a href="{{ route('admin.lihat.bukti', $p->bukti_pembayaran) }}" target="_blank">
-          <img src="{{ route('admin.lihat.bukti', $p->bukti_pembayaran) }}" class="w-full rounded-xl border hover:shadow-md transition">
+        <a href="{{ route('bukti.lihat', $p->bukti_pembayaran) }}" target="_blank">
+          <img src="{{ route('bukti.lihat', $p->bukti_pembayaran) }}" class="w-full rounded-xl border hover:shadow-md transition">
         </a>
         @else
-        <a href="{{ route('admin.lihat.bukti', $p->bukti_pembayaran) }}" target="_blank"
+        <a href="{{ route('bukti.lihat', $p->bukti_pembayaran) }}" target="_blank"
           class="block bg-gray-100 rounded-xl p-6 text-center text-sm">📄 Lihat PDF</a>
         @endif
       </div>

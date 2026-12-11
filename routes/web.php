@@ -5,7 +5,6 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PortalController;
 use App\Http\Controllers\UMKMController;
 use App\Http\Controllers\AdminController;
-use App\Http\Controllers\LanggananController;
 use App\Http\Controllers\KategoriController;
 
 // Portal Publik (Akses: Semua)
@@ -14,6 +13,12 @@ Route::get('/katalog', [PortalController::class, 'katalog'])->name('katalog');
 Route::get('/layanan', [PortalController::class, 'layanan'])->name('layanan');
 Route::get('/umkm/{id}', [PortalController::class, 'detail'])
     ->whereNumber('id')
+    ->name('umkm.detail');
+
+
+// Route::get('/umkm/{id}', [PortalController::class, 'detail'])->name('umkm.detail');
+Route::get('/umkm/{id}', [PortalController::class, 'detail'])
+    ->whereNumber('id')          // <-- kunci: hanya angka
     ->name('umkm.detail');
 
 // Autentikasi
