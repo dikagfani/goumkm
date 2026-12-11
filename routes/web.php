@@ -67,3 +67,6 @@ Route::middleware(['admin'])->group(function () {
     Route::put('/admin/kategori/{id}', [KategoriController::class, 'update'])->name('admin.kategori.update');
     Route::delete('/admin/kategori/{id}', [KategoriController::class, 'destroy'])->name('admin.kategori.destroy');
 });
+
+Route::get('/bukti/{filename}', [AdminController::class, 'lihatBukti'])
+    ->name('bukti.lihat');

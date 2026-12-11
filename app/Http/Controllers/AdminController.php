@@ -127,4 +127,37 @@ class AdminController extends Controller
 
         return view('admin.kelola-umkm', compact('umkms', 'selectedUmkm'));
     }
+
+    public function lihatBukti($filename)
+    {
+        $user = request()->session()->get('user_id');
+        $role = request()->session()->get('role');
+
+        // Cari bukti pembayaran berdasarkan nama file
+        $pembayaran = Pembayaran::where('bukti_pembayaran', $filename)->first();
+
+        if (!$pembayaran) {
+            abort(404, 'Bukti tidak ditemukan.');
+        }
+
+        // Cek Hak Akses: Admin boleh lihat semua. UMKM hanya boleh lihat punya sendiri.
+        if ($role === 'admin') {
+            // Admin boleh akses
+        } elseif ($role === 'umkm') {
+            $umkmSaya = UMKM::where('id_user', $user)->first();
+            if (!$umkmSaya || $pembayaran->langganan->id_umkm !== $umkmSaya->id_umkm) {
+                abort(403, 'Anda tidak memiliki akses untuk melihat bukti ini.');
+            }
+        } else {
+            abort(403, 'Akses ditolak.');
+        }
+
+        // Kembalikan file dari storage private
+        $path = storage_path('app/bukti/' . $filename);
+        if (!file_exists($path)) {
+            abort(404, 'File fisik tidak ditemukan.');
+        }
+
+        return response()->file($path);
+    }
 }
