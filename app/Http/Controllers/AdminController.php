@@ -9,6 +9,7 @@ use App\Models\Kategori;
 use App\Models\Langganan;
 use App\Models\Pembayaran;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Session;
 
 class AdminController extends Controller
 {
@@ -130,34 +131,44 @@ class AdminController extends Controller
 
     public function lihatBukti($filename)
     {
-        $user = request()->session()->get('user_id');
-        $role = request()->session()->get('role');
+        $user = Session::get('user_id');
+        $role = Session::get('role');
 
-        // Cari bukti pembayaran berdasarkan nama file
+        // Validasi nama file: hanya izinkan karakter aman (cegah path traversal)
+        if (!preg_match('/^bukti_[0-9]+_[0-9]+\.(jpg|jpeg|png|pdf)$/', $filename)) {
+            abort(400, 'Nama file tidak valid.');
+        }
+
+        // Cari data pembayaran
         $pembayaran = Pembayaran::where('bukti_pembayaran', $filename)->first();
-
         if (!$pembayaran) {
             abort(404, 'Bukti tidak ditemukan.');
         }
 
-        // Cek Hak Akses: Admin boleh lihat semua. UMKM hanya boleh lihat punya sendiri.
+        // Cek hak akses sesuai Matriks Hak Akses (Tabel E.2)
         if ($role === 'admin') {
-            // Admin boleh akses
+            // Admin boleh lihat semua
         } elseif ($role === 'umkm') {
             $umkmSaya = UMKM::where('id_user', $user)->first();
-            if (!$umkmSaya || $pembayaran->langganan->id_umkm !== $umkmSaya->id_umkm) {
-                abort(403, 'Anda tidak memiliki akses untuk melihat bukti ini.');
+            $pemilikLangganan = $pembayaran->langganan->umkm;
+            if (!$umkmSaya || $pemilikLangganan->id_umkm !== $umkmSaya->id_umkm) {
+                abort(403, 'Anda tidak memiliki akses ke bukti ini.');
             }
         } else {
-            abort(403, 'Akses ditolak.');
+            abort(403, 'Akses ditolak. Silakan login.');
         }
 
-        // Kembalikan file dari storage private
+        // Serve file dari storage private
         $path = storage_path('app/bukti/' . $filename);
         if (!file_exists($path)) {
             abort(404, 'File fisik tidak ditemukan.');
         }
 
-        return response()->file($path);
+        // Tentukan mime type
+        $mime = str_ends_with($filename, '.pdf') ? 'application/pdf' : 'image/jpeg';
+        return response()->file($path, [
+            'Content-Type' => $mime,
+            'Content-Disposition' => 'inline; filename="' . $filename . '"',
+        ]);
     }
 }

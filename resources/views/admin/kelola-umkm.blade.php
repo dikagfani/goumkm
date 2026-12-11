@@ -28,7 +28,8 @@
       $isSelected = isset($selectedUmkm) && $selectedUmkm->id_umkm === $umkm->id_umkm;
       @endphp
       <tr class="border-b border-gray-100 hover:bg-gray-50 cursor-pointer {{ $isSelected ? 'bg-maroon-50' : '' }}"
-        onclick="window.location='{{ route('admin.kelola.umkm.detail', $umkm->id_umkm) }}'">
+        data-href="{{ route('admin.kelola.umkm.detail', $umkm->id_umkm) }}"
+        onclick="window.location.href = this.dataset.href">
         <td class="py-4 font-medium">{{ $umkm->nama_umkm }}</td>
         <td class="py-4">{{ $umkm->kategori->nama_kategori ?? '-' }}</td>
         <td class="py-4">{{ $langganan ? $langganan->paketLangganan->nama_paket : '-' }}</td>
@@ -127,7 +128,7 @@ $paySel = $langSel ? $langSel->pembayarans()->latest()->first() : null;
       @if ($paySel && $paySel->status_pembayaran === 'menunggu')
       <div class="pt-4 border-t border-gray-200">
         <p class="text-xs text-gray-500 mb-2">Bukti Transfer</p>
-        <a href="{{ asset('uploads/bukti/' . $paySel->bukti_pembayaran) }}" target="_blank"
+        <a href="{{ route('admin.lihat.bukti', $paySel->bukti_pembayaran) }}" target="_blank"
           class="block bg-gray-100 rounded-lg p-4 text-center text-sm hover:bg-gray-200">
           📄 Lihat Bukti
         </a>
