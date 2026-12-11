@@ -1,6 +1,7 @@
 @extends('layouts.auth')
-@section('title','Buat Akun — UMKMGo')
-@section('panel_title','Selamat Datang')
+@section('title','Daftar | UMKMGo')
+@section('panel_title','Mulai Perjalanan Digital Anda')
+@section('panel_text','Daftar sekarang dan dapatkan akses ke layanan UMKM.')
 
 @section('content')
 <div class="max-w-md w-full mx-auto">

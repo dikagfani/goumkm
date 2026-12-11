@@ -1,6 +1,7 @@
 @extends('layouts.auth')
-@section('title','Masuk — UMKMGo')
-@section('panel_title','Selamat Datang!')
+@section('title','Masuk | UMKMGo')
+@section('panel_title','Selamat Datang Kembali!')
+@section('panel_text','Masuk untuk melanjutkan pengelolaan usaha Anda di UMKMGo.')
 
 @section('content')
 <div class="max-w-md w-full mx-auto">
@@ -20,10 +21,6 @@
       <input type="password" name="password" required
         class="w-full bg-gray-100 border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-maroon-500 outline-none"
         placeholder="Masukkan Kata sandi">
-      <div class="text-right mt-1">
-        {{-- Di luar ERD & batasan masalah (no transaksi/reset) → nonaktif untuk demo --}}
-        <span class="text-xs text-gray-400 cursor-not-allowed">Lupa Kata Sandi?</span>
-      </div>
     </div>
     @error('email')<p class="text-red-600 text-sm">{{ $message }}</p>@enderror
     @if (session('error'))<p class="text-red-600 text-sm">{{ session('error') }}</p>@endif
