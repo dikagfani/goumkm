@@ -45,6 +45,11 @@
         <span class="text-xs bg-indigo-100 text-indigo-600 px-2 py-0.5 rounded-full">
           {{ $umkm->kategori->nama_kategori ?? 'Umum' }}
         </span>
+        @if ($umkm->is_premium ?? false)
+        <span class="inline-flex items-center gap-1 bg-gradient-to-r from-yellow-400 to-orange-400 text-white text-[10px] font-bold px-2 py-0.5 rounded-full mt-2">
+          ⭐ PREMIUM
+        </span>
+        @endif
         <h3 class="font-bold mt-2 truncate">{{ $umkm->nama_umkm }}</h3>
         <p class="text-sm text-gray-500 line-clamp-2 mt-1">{{ $umkm->deskripsi }}</p>
       </div>

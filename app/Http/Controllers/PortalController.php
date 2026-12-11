@@ -14,7 +14,14 @@ class PortalController extends Controller
         $umkms = UMKM::where('status_verifikasi', 'terverifikasi')
             ->when(request('kategori'), fn($q) => $q->where('id_kategori', request('kategori')))
             ->with(['kategori', 'fotoUmkms'])
-            ->latest()
+            ->leftJoin('langganans', function ($join) {
+                $join->on('umkms.id_umkm', '=', 'langganans.id_umkm')
+                    ->where('langganans.status_langganan', '=', 'aktif')
+                    ->where('langganans.tanggal_berakhir', '>=', \Carbon\Carbon::today());
+            })
+            ->select('umkms.*', \Illuminate\Support\Facades\DB::raw('CASE WHEN langganans.id_langganan IS NOT NULL THEN 1 ELSE 0 END as is_premium'))
+            ->orderByDesc('is_premium')   // ⬅️ Premium di atas
+            ->orderByDesc('umkms.created_at')
             ->paginate(12);
 
         $kategoris = Kategori::all();
