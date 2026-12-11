@@ -6,6 +6,7 @@ use Illuminate\Database\Seeder;
 use App\Models\User;
 use App\Models\UMKM;
 use App\Models\Kategori;
+use Illuminate\Support\Facades\File;
 
 class UMKMSampleSeeder extends Seeder
 {
@@ -13,8 +14,15 @@ class UMKMSampleSeeder extends Seeder
     {
         $kuliner  = Kategori::where('nama_kategori', 'Kuliner')->first();
         $fashion  = Kategori::where('nama_kategori', 'Fashion')->first();
-        $kerajinan= Kategori::where('nama_kategori', 'Kerajinan')->first();
+        $kerajinan = Kategori::where('nama_kategori', 'Kerajinan')->first();
         $pemilik  = User::where('role', 'umkm')->first();
+
+        $folderSumber  = public_path('images/dummy');
+        $folderTujuan  = public_path('uploads/foto');
+
+        if (!File::exists($folderTujuan)) {
+            File::makeDirectory($folderTujuan, 0755, true);
+        }
 
         $data = [
             ['Sambel Bu Tini', $kuliner, 'Sambel rumahan level pedas, sudah 5 tahun melayani pelanggan.', 'Jl. Mekar No. 12', '081234567801', 'sambelbutini', 'terverifikasi'],
@@ -25,7 +33,7 @@ class UMKMSampleSeeder extends Seeder
         ];
 
         foreach ($data as $d) {
-            UMKM::create([
+            $umkm = UMKM::create([
                 'id_user' => $pemilik->id_user,
                 'id_kategori' => $d[1]->id_kategori,
                 'nama_umkm' => $d[0],
@@ -35,6 +43,20 @@ class UMKMSampleSeeder extends Seeder
                 'instagram' => $d[5],
                 'status_verifikasi' => $d[6],
             ]);
+
+            // Copy gambar dummy ke uploads/foto/ agar view bisa menemukannya
+            $namaFoto = $d[7];
+            $pathSumber = $folderSumber . '/' . $namaFoto;
+
+            if (File::exists($pathSumber)) {
+                // Salin (overwrite jika sudah ada dari seed sebelumnya)
+                File::copy($pathSumber, $folderTujuan . '/' . $namaFoto);
+
+                $umkm->fotoUmkms()->create([
+                    'nama_file'  => $namaFoto,
+                    'keterangan' => 'Foto utama',
+                ]);
+            }
         }
     }
 }
