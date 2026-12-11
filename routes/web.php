@@ -8,7 +8,9 @@ use App\Http\Controllers\AdminController;
 
 // Portal Publik (Akses: Semua)
 Route::get('/', [PortalController::class, 'index'])->name('home');
-Route::get('/umkm/{id}', [PortalController::class, 'detail'])->name('umkm.detail');
+Route::get('/umkm/{id}', [PortalController::class, 'detail'])
+    ->whereNumber('id')
+    ->name('umkm.detail');
 Route::get('/layanan', [PortalController::class, 'layanan'])->name('layanan');
 
 // Autentikasi
