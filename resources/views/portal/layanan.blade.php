@@ -14,8 +14,10 @@
         tampil lebih modern, terpercaya, dan mudah ditemukan pelanggan.
       </p>
     </div>
-    <div class="bg-gray-200 rounded-2xl aspect-[4/3] flex items-center justify-center text-6xl">
-      🚀
+    <div class="rounded-2xl overflow-hidden aspect-[4/3]">
+      <img src="{{ asset('images/hero/hero-layanan.jpg') }}"
+        alt="Layanan Digitalisasi"
+        class="w-full h-full object-cover">
     </div>
   </div>
 </section>
@@ -38,8 +40,10 @@
 
     <div class="bg-white rounded-2xl shadow-sm overflow-hidden grid md:grid-cols-[300px_1fr]">
       {{-- Gambar --}}
-      <div class="bg-gray-200 aspect-[4/3] md:aspect-auto flex items-center justify-center text-6xl">
-        {{ $layanan['emoji'] }}
+      <div class="bg-gray-200 aspect-[4/3] md:aspect-auto overflow-hidden">
+        <img src="{{ asset('images/layanan/' . Str::slug($layanan['nama']) . '.jpg') }}"
+          alt="{{ $layanan['nama'] }}"
+          class="w-full h-full object-cover">
       </div>
 
       {{-- Konten --}}

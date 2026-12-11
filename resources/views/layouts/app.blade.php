@@ -41,8 +41,8 @@
   {{-- NAVBAR --}}
   <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="{{ route('home') }}" class="bg-maroon-700 text-white font-bold px-6 py-2 rounded-full hover:bg-maroon-800 transition">
-        UMKMGo
+      <a href="{{ route('home') }}" class="flex items-center">
+        <img src="{{ asset('images/logo.png') }}" alt="UMKMGo Logo" class="h-10 w-auto">
       </a>
 
       <div class="flex items-center gap-6 text-sm font-medium">

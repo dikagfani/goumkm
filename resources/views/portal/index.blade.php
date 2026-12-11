@@ -23,8 +23,10 @@
         </a>
       </div>
     </div>
-    <div class="bg-gray-200 rounded-2xl aspect-[4/3] flex items-center justify-center text-7xl">
-      🚀
+    <div class="rounded-2xl overflow-hidden aspect-[4/3]">
+      <img src="{{ asset('images/hero/hero-umkm.jpg') }}"
+        alt="Digitalisasi UMKM"
+        class="w-full h-full object-cover">
     </div>
   </div>
 </section>
