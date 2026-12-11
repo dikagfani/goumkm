@@ -39,27 +39,36 @@
 <body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
 
   {{-- NAVBAR --}}
-  <nav class="bg-white shadow-sm sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-      <a href="{{ route('home') }}" class="text-2xl font-bold text-indigo-600">
-        UMKM<span class="text-orange-500">Go</span>
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      {{-- Logo --}}
+      <a href="{{ route('home') }}" class="bg-maroon-700 text-white font-bold px-6 py-2 rounded-full hover:bg-maroon-800 transition">
+        UMKMGo
       </a>
 
-      <div class="flex items-center gap-4 text-sm">
-        <a href="{{ route('home') }}" class="hover:text-indigo-600">Beranda</a>
-        <a href="{{ route('layanan') }}" class="hover:text-indigo-600">Layanan</a>
+      {{-- Menu Tengah --}}
+      <div class="flex items-center gap-6 text-sm font-medium">
+        <a href="{{ route('home') }}" class="text-gray-600 hover:text-maroon-700">Beranda</a>
+        <a href="{{ route('home') }}" class="text-gray-600 hover:text-maroon-700">UMKM</a>
+        <a href="{{ route('layanan') }}" class="{{ request()->routeIs('layanan') ? 'text-maroon-700 font-bold' : 'text-gray-600 hover:text-maroon-700' }}">Layanan</a>
+      </div>
 
+      {{-- Kanan: User --}}
+      <div class="flex items-center gap-3">
         @if (session('user_id'))
-        <span class="hidden sm:inline text-gray-500">Halo, {{ session('nama') }}</span>
+        <span class="text-sm text-gray-600 hidden sm:inline">Halo, {{ session('nama') }}</span>
         @if (session('role') === 'admin')
-        <a href="{{ route('admin.dashboard') }}"
-          class="bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">Dashboard Admin</a>
+        <a href="{{ route('admin.dashboard') }}" class="bg-maroon-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-maroon-800">Dashboard</a>
         @else
-        <a href="{{ route('umkm.dashboard') }}" class="bg-maroon-700 hover:bg-maroon-800 text-white px-3 py-1.5 rounded-lg">Dashboard</a> @endif
-        <a href="{{ route('logout') }}" class="text-red-500 hover:underline">Logout</a>
+        <a href="{{ route('umkm.dashboard') }}" class="bg-maroon-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-maroon-800">Dashboard</a>
+        @endif
+        <a href="{{ route('logout') }}" class="text-red-600 hover:underline text-sm">Logout</a>
         @else
-        <a href="{{ route('login') }}" class="px-3 py-1.5 rounded-lg border border-indigo-600 text-indigo-600 hover:bg-indigo-50">Masuk</a>
-        <a href="{{ route('register') }}" class="px-3 py-1.5 rounded-lg bg-orange-500 text-white hover:bg-orange-600">Daftar UMKM</a>
+        <a href="{{ route('login') }}" class="text-gray-600 hover:text-maroon-700">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        </a>
         @endif
       </div>
     </div>
@@ -84,10 +93,61 @@
   </main>
 
   {{-- FOOTER --}}
-  <footer class="bg-gray-800 text-gray-300 text-center py-6 mt-10 text-sm">
-    &copy; {{ date('Y') }} UMKMGo — Pusat Informasi & Digitalisasi UMKM
-  </footer>
+  <footer class="bg-gray-50 border-t border-gray-200 mt-16">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+        {{-- Logo --}}
+        <div class="md:col-span-1">
+          <a href="{{ route('home') }}" class="bg-maroon-700 text-white font-bold px-6 py-2 rounded-full inline-block">UMKMGo</a>
+        </div>
 
+        {{-- Kolom 1 --}}
+        <div>
+          <h4 class="font-bold text-gray-900 mb-3">Tentang</h4>
+          <ul class="space-y-2 text-sm text-gray-600">
+            <li><a href="#" class="hover:text-maroon-700">Tentang Kami</a></li>
+            <li><a href="{{ route('layanan') }}" class="hover:text-maroon-700">Layanan</a></li>
+            <li><a href="#" class="hover:text-maroon-700">Karir</a></li>
+          </ul>
+        </div>
+
+        {{-- Kolom 2 --}}
+        <div>
+          <h4 class="font-bold text-gray-900 mb-3">Bantuan</h4>
+          <ul class="space-y-2 text-sm text-gray-600">
+            <li><a href="#" class="hover:text-maroon-700">FAQ</a></li>
+            <li><a href="#" class="hover:text-maroon-700">Hubungi Kami</a></li>
+            <li><a href="#" class="hover:text-maroon-700">Syarat & Ketentuan</a></li>
+          </ul>
+        </div>
+
+        {{-- Kolom 3 --}}
+        <div>
+          <h4 class="font-bold text-gray-900 mb-3">Kategori</h4>
+          <ul class="space-y-2 text-sm text-gray-600">
+            @foreach (\App\Models\Kategori::limit(4)->get() as $k)
+            <li><a href="{{ route('home', ['kategori' => $k->id_kategori]) }}" class="hover:text-maroon-700">{{ $k->nama_kategori }}</a></li>
+            @endforeach
+          </ul>
+        </div>
+
+        {{-- Kolom 4 --}}
+        <div>
+          <h4 class="font-bold text-gray-900 mb-3">Ikuti Kami</h4>
+          <ul class="space-y-2 text-sm text-gray-600">
+            <li><a href="#" class="hover:text-maroon-700">Instagram</a></li>
+            <li><a href="#" class="hover:text-maroon-700">Facebook</a></li>
+            <li><a href="#" class="hover:text-maroon-700">Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-200 mt-8 pt-6 text-center text-sm text-gray-500">
+        Copyright © {{ date('Y') }} UMKMGo. All rights reserved.
+      </div>
+    </div>
+  </footer>
+  
   @yield('scripts')
 </body>
 
