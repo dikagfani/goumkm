@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\DB;
 use App\Models\UMKM;
 use App\Models\Kategori;
 use App\Models\Langganan;
@@ -14,7 +15,75 @@ use Carbon\Carbon;
 
 class UMKMController extends Controller
 {
-    // ── RINGKASAN (Dashboard Utama) ────────────────────────
+    // ── HELPER: ambil UMKM milik user login ───────────────
+    private function umkmSaya()
+    {
+        return UMKM::where('id_user', Session::get('user_id'))->first();
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  WIZARD PENDAFTARAN (Step 2) — dipanggil AuthController
+    // ═══════════════════════════════════════════════════════
+
+    // ── create(): tampilkan form profil UMKM ──────────────
+    public function create()
+    {
+        $idUser = Session::get('user_id');
+
+        // kalo sudah punya UMKM, langsung ke dashboard
+        if (UMKM::where('id_user', $idUser)->exists()) {
+            return redirect()->route('umkm.dashboard')
+                ->with('info', 'Anda sudah memiliki UMKM terdaftar.');
+        }
+
+        $kategoris = Kategori::all();
+        return view('umkm.create', compact('kategoris'));
+    }
+
+    // ── store(): simpan UMKM baru -> lanjut Step 3
+    public function store(Request $request)
+    {
+        $request->validate([
+            'nama_umkm'    => 'required|string|max:150',
+            'id_kategori'  => 'required|exists:kategoris,id_kategori',
+            'deskripsi'    => 'nullable|string',
+            'alamat'       => 'nullable|string',
+            'no_whatsapp'  => 'nullable|string|max:20',
+            'instagram'    => 'nullable|string|max:100',
+            'foto'         => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+        ]);
+
+        $umkm = UMKM::create([
+            'id_user'           => Session::get('user_id'),
+            'id_kategori'       => $request->id_kategori,
+            'nama_umkm'         => $request->nama_umkm,
+            'deskripsi'         => $request->deskripsi,
+            'alamat'            => $request->alamat,
+            'no_whatsapp'       => $request->no_whatsapp,
+            'instagram'         => $request->instagram,
+            'status_verifikasi' => 'menunggu',
+        ]);
+
+        if ($request->hasFile('foto')) {
+            $file = $request->file('foto');
+            $namaFile = 'umkm_' . $umkm->id_umkm . '_' . time() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('uploads/foto'), $namaFile);
+
+            $umkm->fotoUmkms()->create([
+                'nama_file'  => $namaFile,
+                'keterangan' => 'Foto utama usaha',
+            ]);
+        }
+
+        return redirect()->route('umkm.langganan')
+            ->with('success', 'Profil UMKM tersimpan. Lanjut pilih paket langganan (bisa dilewati).');
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  DASHBOARD SIDEBAR
+    // ═══════════════════════════════════════════════════════
+
+    // ── RINGKASAN ──────────────────────────────────────────
     public function dashboard()
     {
         $umkm = $this->umkmSaya();
@@ -43,22 +112,22 @@ class UMKMController extends Controller
         if (!$umkm) return redirect()->route('umkm.create');
 
         $request->validate([
-            'nama_umkm'   => 'required|string|max:150',
-            'id_kategori' => 'required|exists:kategoris,id_kategori',
-            'deskripsi'   => 'nullable|string',
-            'alamat'      => 'nullable|string',
-            'no_whatsapp' => 'nullable|string|max:20',
-            'instagram'   => 'nullable|string|max:100',
-            'foto'        => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'nama_umkm'    => 'required|string|max:150',
+            'id_kategori'  => 'required|exists:kategoris,id_kategori',
+            'deskripsi'    => 'nullable|string',
+            'alamat'       => 'nullable|string',
+            'no_whatsapp'  => 'nullable|string|max:20',
+            'instagram'    => 'nullable|string|max:100',
+            'foto'         => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
         $umkm->update([
-            'id_kategori'      => $request->id_kategori,
-            'nama_umkm'        => $request->nama_umkm,
-            'deskripsi'        => $request->deskripsi,
-            'alamat'           => $request->alamat,
-            'no_whatsapp'      => $request->no_whatsapp,
-            'instagram'        => $request->instagram,
+            'id_kategori'       => $request->id_kategori,
+            'nama_umkm'         => $request->nama_umkm,
+            'deskripsi'         => $request->deskripsi,
+            'alamat'            => $request->alamat,
+            'no_whatsapp'       => $request->no_whatsapp,
+            'instagram'         => $request->instagram,
             'status_verifikasi' => 'menunggu',
         ]);
 
@@ -91,7 +160,7 @@ class UMKMController extends Controller
         if (!$umkm) return redirect()->route('umkm.create');
 
         $request->validate([
-            'foto' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+            'foto'       => 'required|image|mimes:jpeg,png,jpg|max:2048',
             'keterangan' => 'nullable|string|max:255',
         ]);
 
@@ -119,7 +188,7 @@ class UMKMController extends Controller
         return back()->with('success', 'Foto dihapus.');
     }
 
-    // ── LANGGANAN ──────────────────────────────────────────
+    // LANGGANAN (halaman + wizard Step 3)
     public function langganan()
     {
         $umkm = $this->umkmSaya();
@@ -132,7 +201,6 @@ class UMKMController extends Controller
 
         $paket = PaketLangganan::where('status_paket', 'aktif')->get();
 
-        // Ambil pembayaran terakhir yang masih menunggu (untuk display QR)
         $pembayaranPending = null;
         if ($langgananAktif) {
             $pembayaranPending = $langgananAktif->pembayarans()
@@ -158,38 +226,29 @@ class UMKMController extends Controller
         $mulai = Carbon::today();
         $akhir = $mulai->copy()->addMonths($paket->durasi);
 
-        \Illuminate\Support\Facades\DB::transaction(function () use ($request, $umkm, $paket, $mulai, $akhir) {
+        DB::transaction(function () use ($request, $umkm, $paket, $mulai, $akhir) {
             $langganan = Langganan::create([
-                'id_umkm' => $umkm->id_umkm,
-                'id_paket' => $paket->id_paket,
-                'tanggal_mulai' => $mulai,
+                'id_umkm'          => $umkm->id_umkm,
+                'id_paket'         => $paket->id_paket,
+                'tanggal_mulai'    => $mulai,
                 'tanggal_berakhir' => $akhir,
                 'status_langganan' => 'menunggu',
             ]);
 
             $file = $request->file('bukti');
             $nama = 'bukti_' . $langganan->id_langganan . '_' . time() . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('uploads/bukti'), $nama);
+            $file->storeAs('bukti', $nama, 'local'); 
 
             Pembayaran::create([
-                'id_langganan' => $langganan->id_langganan,
+                'id_langganan'       => $langganan->id_langganan,
                 'tanggal_pembayaran' => $mulai,
-                'jumlah_pembayaran' => $paket->harga,
-                'bukti_pembayaran' => $nama,
-                'status_pembayaran' => 'menunggu',
+                'jumlah_pembayaran'  => $paket->harga,
+                'bukti_pembayaran'   => $nama,
+                'status_pembayaran'  => 'menunggu',
             ]);
         });
 
-        return back()->with('success', 'Bukti pembayaran terkirim! Menunggu verifikasi admin.');
+        return redirect()->route('umkm.dashboard')
+            ->with('success', 'Bukti pembayaran terkirim! Menunggu verifikasi admin.');
     }
-
-    // ── HELPER ─────────────────────────────────────────────
-    private function umkmSaya()
-    {
-        return UMKM::where('id_user', Session::get('user_id'))->first();
-    }
-
-    // ── METHOD LAMA (daftar-umkm, edit-profil) — HAPUS ATAU BIARKAN ──
-    // Method create() dan store() lama bisa dihapus karena sudah digantikan
-    // oleh flow wizard di AuthController. Tapi biarkan jika masih dipakai.
 }

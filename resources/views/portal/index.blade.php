@@ -108,8 +108,10 @@
     <div class="grid md:grid-cols-2 gap-6">
       @foreach ($layananUnggulan as $layanan)
       <div class="bg-gray-50 rounded-2xl p-8 flex flex-col md:flex-row gap-6 items-start">
-        <div class="bg-white rounded-xl aspect-square w-full md:w-48 flex items-center justify-center text-6xl flex-shrink-0">
-          {{ $layanan['emoji'] }}
+        <div class="bg-white rounded-xl aspect-square w-full md:w-48 overflow-hidden flex-shrink-0">
+          <img src="{{ asset('images/layanan/' . $layanan['gambar']) }}"
+            alt="{{ $layanan['nama'] }}"
+            class="w-full h-full object-cover">
         </div>
         <div class="flex-1">
           <h3 class="text-2xl font-bold text-gray-900">{{ $layanan['nama'] }}</h3>
