@@ -24,15 +24,27 @@ Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Dashboard UMKM (Akses: UMKM saja)
 Route::middleware(['umkm'])->group(function () {
+    // Dashboard Ringkasan
     Route::get('/umkm/dashboard', [UMKMController::class, 'dashboard'])->name('umkm.dashboard');
+
+    // Profil UMKM
+    Route::get('/umkm/profil', [UMKMController::class, 'profil'])->name('umkm.profil');
+    Route::put('/umkm/profil', [UMKMController::class, 'updateProfil'])->name('umkm.profil.update');
+
+    // Galeri Foto
+    Route::get('/umkm/galeri', [UMKMController::class, 'galeri'])->name('umkm.galeri');
+    Route::post('/umkm/galeri', [UMKMController::class, 'uploadFoto'])->name('umkm.galeri.upload');
+    Route::delete('/umkm/galeri/{id}', [UMKMController::class, 'hapusFoto'])->name('umkm.galeri.hapus');
+
+    // Langganan
+    Route::get('/umkm/langganan', [UMKMController::class, 'langganan'])->name('umkm.langganan');
+    Route::post('/umkm/langganan', [UMKMController::class, 'storeLangganan'])->name('umkm.langganan.store');
+
+    // Legacy (biarkan untuk wizard register)
     Route::get('/umkm/daftar-umkm', [UMKMController::class, 'create'])->name('umkm.create');
     Route::post('/umkm/daftar-umkm', [UMKMController::class, 'store'])->name('umkm.store');
     Route::get('/umkm/edit-profil', [UMKMController::class, 'edit'])->name('umkm.edit');
     Route::put('/umkm/edit-profil', [UMKMController::class, 'update'])->name('umkm.update');
-
-    Route::get('/umkm/langganan', [LanggananController::class, 'index'])->name('umkm.langganan');
-    Route::post('/umkm/langganan', [LanggananController::class, 'store'])->name('umkm.langganan.store');
-    Route::get('/umkm/langganan/lewati', [LanggananController::class, 'skip'])->name('umkm.langganan.skip');
 });
 
 // Dashboard Admin (Akses: Admin saja)
