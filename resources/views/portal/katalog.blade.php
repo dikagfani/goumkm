@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Katalog UMKM — UMKMGo')
+@section('title', 'Katalog UMKM')
 
 @section('content')
 <section class="bg-gray-50 py-16">

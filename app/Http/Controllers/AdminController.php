@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Session;
 
 class AdminController extends Controller
 {
-    // ── DASHBOARD ADMIN ──────────────────────────────────────
+    //DASHBOARD ADMIN
     public function index()
     {
         $stats = [
@@ -30,7 +30,7 @@ class AdminController extends Controller
     }
 
 
-    // ── VERIFIKASI UMKM (T06) ────────────────────────────────
+    //VERIFIKASI UMKM (T06)
     public function verifikasiUMKM()
     {
         $umkms = UMKM::where('status_verifikasi', 'menunggu')
@@ -59,7 +59,7 @@ class AdminController extends Controller
             ->with('error', "UMKM '{$umkm->nama_umkm}' ditolak.");
     }
 
-    // ── VERIFIKASI PEMBAYARAN (T05) ──────────────────────────
+    //VERIFIKASI PEMBAYARAN (T05)
     public function verifikasiPembayaran()
     {
         $pembayarans = Pembayaran::where('status_pembayaran', 'menunggu')
@@ -76,7 +76,7 @@ class AdminController extends Controller
         $langganan  = $pembayaran->langganan;
         $paket      = $langganan->paketLangganan;
 
-        // ⬇️ Hitung tanggal di LUAR closure agar bisa dipakai di pesan sukses
+        //Hitung tanggal di LUAR closure agar bisa dipakai di pesan sukses
         $mulai = Carbon::today();
         $akhir = $mulai->copy()->addMonths($paket->durasi);
 
@@ -118,11 +118,11 @@ class AdminController extends Controller
     {
         $umkms = UMKM::with(['kategori', 'langganans.paketLangganan', 'fotoUmkms'])->latest()->get();
 
-        // ✅ Pisahkan eager loading: paketLangganan dan pembayarans adalah "saudara", bukan parent-child
+        //Pisahkan eager loading: paketLangganan dan pembayarans adalah "saudara", bukan parent-child
         $selectedUmkm = UMKM::with([
             'kategori',
             'langganans.paketLangganan',
-            'langganans.pembayarans',   // ⬅️ pembayarans dari Langganan, bukan PaketLangganan
+            'langganans.pembayarans',   //pembayarans dari Langganan, bukan PaketLangganan
             'fotoUmkms',
         ])->findOrFail($id);
 

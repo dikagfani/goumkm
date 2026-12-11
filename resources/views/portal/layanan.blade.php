@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Layanan — UMKMGo')
+@section('title', 'Layanan')
 
 @section('content')
 {{-- HERO SECTION --}}
@@ -27,7 +27,7 @@
   <div class="max-w-6xl mx-auto px-6 space-y-6">
     @foreach (config('umkmgo.deskripsi_layanan') as $index => $layanan)
     @php
-    // Data untuk modal (aman dari karakter khusus)
+    // Data untuk modal
     $modalId = 'modal-' . $index;
     $detailText = match($index) {
     0 => 'Tim desainer profesional kami akan membantu membuat atau meredesain logo usaha Anda. Termasuk 3 konsep awal, revisi hingga 2x, dan file final dalam format PNG, JPG, dan SVG. Cocok untuk UMKM yang ingin membangun identitas visual yang kuat.',
@@ -40,7 +40,7 @@
 
     <div class="bg-white rounded-2xl shadow-sm overflow-hidden grid md:grid-cols-[300px_1fr]">
       {{-- Gambar --}}
-      <div class="bg-gray-200 aspect-[4/3] md:aspect-auto overflow-hidden">
+      <div class="bg-white-200 aspect-[4/3] md:aspect-auto overflow-hidden">
         <img src="{{ asset('images/layanan/' . Str::slug($layanan['nama']) . '.jpg') }}"
           alt="{{ $layanan['nama'] }}"
           class="w-full h-full object-cover">
@@ -86,7 +86,7 @@
           <a href="https://wa.me/{{ config('umkmgo.wa_konsultasi') }}?text={{ urlencode('Halo Admin UMKMGo, saya ingin memesan layanan: ' . $layanan['nama']) }}"
             target="_blank"
             class="block w-full bg-maroon-700 hover:bg-maroon-800 text-white text-center py-3 rounded-full font-semibold">
-            💬 Pesan via WhatsApp
+            Pesan Sekarang
           </a>
           @else
           <a href="{{ route('register') }}"

@@ -44,7 +44,7 @@ class UMKMSampleSeeder extends Seeder
                 'status_verifikasi' => $d[6],
             ]);
 
-            // Copy gambar dummy ke uploads/foto/ agar view bisa menemukannya
+
             $namaFoto = $d[7];
             $pathSumber = $folderSumber . '/' . $namaFoto;
 

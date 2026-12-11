@@ -15,17 +15,13 @@ use Carbon\Carbon;
 
 class UMKMController extends Controller
 {
-    // ── HELPER: ambil UMKM milik user login ───────────────
+    //HELPER: ambil UMKM milik user login
     private function umkmSaya()
     {
         return UMKM::where('id_user', Session::get('user_id'))->first();
     }
 
-    // ═══════════════════════════════════════════════════════
-    //  WIZARD PENDAFTARAN (Step 2) — dipanggil AuthController
-    // ═══════════════════════════════════════════════════════
-
-    // ── create(): tampilkan form profil UMKM ──────────────
+    //create(): tampilkan form profil UMKM
     public function create()
     {
         $idUser = Session::get('user_id');
@@ -40,7 +36,7 @@ class UMKMController extends Controller
         return view('umkm.create', compact('kategoris'));
     }
 
-    // ── store(): simpan UMKM baru -> lanjut Step 3
+    //store(): simpan UMKM baru
     public function store(Request $request)
     {
         $request->validate([
@@ -79,11 +75,10 @@ class UMKMController extends Controller
             ->with('success', 'Profil UMKM tersimpan. Lanjut pilih paket langganan (bisa dilewati).');
     }
 
-    // ═══════════════════════════════════════════════════════
-    //  DASHBOARD SIDEBAR
-    // ═══════════════════════════════════════════════════════
 
-    // ── RINGKASAN ──────────────────────────────────────────
+    //  DASHBOARD SIDEBAR
+
+    //RINGKASAN 
     public function dashboard()
     {
         $umkm = $this->umkmSaya();
@@ -97,7 +92,7 @@ class UMKMController extends Controller
         return view('umkm.dashboard', compact('umkm', 'langgananAktif'));
     }
 
-    // ── PROFIL UMKM ────────────────────────────────────────
+    //PROFIL UMKM
     public function profil()
     {
         $umkm = $this->umkmSaya();
@@ -145,7 +140,7 @@ class UMKMController extends Controller
         return back()->with('success', 'Profil diperbarui! Menunggu verifikasi ulang admin.');
     }
 
-    // ── GALERI FOTO ────────────────────────────────────────
+    //GALERI FOTO 
     public function galeri()
     {
         $umkm = $this->umkmSaya();
@@ -188,7 +183,7 @@ class UMKMController extends Controller
         return back()->with('success', 'Foto dihapus.');
     }
 
-    // LANGGANAN (halaman + wizard Step 3)
+    // LANGGANAN
     public function langganan()
     {
         $umkm = $this->umkmSaya();

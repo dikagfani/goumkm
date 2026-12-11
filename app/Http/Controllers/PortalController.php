@@ -42,7 +42,7 @@ class PortalController extends Controller
         return view('portal.index', compact('kategoris', 'umkmsTerbaru', 'layananUnggulan'));
     }
 
-    // ── KATALOG UMKM (dengan search & filter) ──────────────
+    //KATALOG UMKM (dengan search & filter)
     public function katalog()
     {
         $query = UMKM::where('status_verifikasi', 'terverifikasi')
@@ -90,7 +90,7 @@ class PortalController extends Controller
         return view('portal.katalog', compact('umkms', 'kategoris'));
     }
 
-    // ── DETAIL UMKM ────────────────────────────────────────
+    //DETAIL UMKM
     public function detail($id)
     {
         $umkm = UMKM::where('id_umkm', $id)
@@ -103,7 +103,7 @@ class PortalController extends Controller
         return view('portal.detail', compact('umkm', 'isUMKM'));
     }
 
-    // ── LAYANAN (dengan modal popup) ───────────────────────
+    //LAYANAN (dengan modal popup)
     public function layanan()
     {
         $layanan = config('umkmgo.deskripsi_layanan');

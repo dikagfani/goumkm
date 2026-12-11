@@ -4,7 +4,7 @@
 
 @section('content')
 @if ($langgananAktif)
-{{-- SUDAH LANGGANAN AKTIF — tampilkan perpanjang --}}
+{{-- SUDAH LANGGANAN AKTIF, tampilkan perpanjang --}}
 <div class="bg-green-50 border border-green-300 rounded-xl p-4 mb-6">
   <p class="text-green-700 font-medium">✅ Langganan Anda aktif: <strong>{{ $langgananAktif->paketLangganan->nama_paket }}</strong></p>
   <p class="text-sm text-green-600">Berlaku s/d {{ \Carbon\Carbon::parse($langgananAktif->tanggal_berakhir)->format('d M Y') }}</p>
@@ -56,9 +56,9 @@
 @endif
 
 @else
-{{-- BELUM LANGGANAN — tawarkan langganan --}}
+{{-- BELUM LANGGANAN, tawarkan langganan --}}
 <div class="bg-gradient-to-r from-gold-300/20 to-gold-400/20 border border-gold-400 rounded-xl p-6 mb-6">
-  <h2 class="text-xl font-bold text-gold-600 mb-2">⭐ Upgrade ke Premium</h2>
+  <h2 class="text-xl font-bold text-gold-600 mb-2">Upgrade ke Premium</h2>
   <p class="text-gray-700">Tampil di posisi paling atas katalog UMKMGo dan dapatkan visibilitas lebih tinggi.</p>
 </div>
 

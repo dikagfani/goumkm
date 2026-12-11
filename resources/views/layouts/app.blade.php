@@ -90,12 +90,13 @@
   </div>
 
   {{-- KONTEN --}}
+  
   <main class="flex-1">
     @yield('content')
   </main>
 
   {{-- FOOTER --}}
-  {{-- FOOTER SEDERHANA --}}
+
   <footer class="bg-white border-t border-gray-200 mt-16">
     <div class="max-w-7xl mx-auto px-6 py-8 text-center">
       <p class="text-sm text-gray-500">

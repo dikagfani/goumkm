@@ -9,7 +9,7 @@ use App\Models\User;
 
 class AuthController extends Controller
 {
-    // ── LOGIN ──────────────────────────────────────────────
+    //LOGIN
     public function showLogin()
     {
         return view('auth.login');
@@ -39,7 +39,7 @@ class AuthController extends Controller
         return back()->with('error', 'Email atau password salah!');
     }
 
-    // ── REGISTER (Step 1 wizard) ───────────────────────────
+    //REGISTER
     public function showRegister()
     {
         return view('auth.register');
@@ -70,7 +70,7 @@ class AuthController extends Controller
             ->with('success', 'Akun dibuat! Lengkapi profil usaha Anda.');
     }
 
-    // ── LOGOUT ─────────────────────────────────────────────
+    //LOGOUT
     public function logout()
     {
         Session::flush();

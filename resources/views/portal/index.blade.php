@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'UMKMGo — Pusat Digitalisasi UMKM')
+@section('title', 'UMKMGo | Pusat Digitalisasi UMKM')
 
 @section('content')
 {{-- ═══════════════════════════════════════════════════════

@@ -21,7 +21,7 @@ if ($wa && str_starts_with($wa, '0')) $wa = '62' . substr($wa, 1);
       @endforeach
     </div>
     @else
-    <div class="h-64 bg-gray-200 rounded-xl flex items-center justify-center text-4xl mt-4">🏪</div>
+    <div class="h-64 bg-gray-200 rounded-xl flex items-center justify-center text-4xl mt-4">|</div>
     @endif
 
     <div class="p-6">
@@ -88,7 +88,7 @@ if ($wa && str_starts_with($wa, '0')) $wa = '62' . substr($wa, 1);
           Chat via WhatsApp
         </a>
         @endif
-        <a href="{{ route('home') }}" class="border px-5 py-2.5 rounded-lg hover:bg-gray-100">← Kembali</a>
+        <a href="{{ route('home') }}" class="border px-5 py-2.5 rounded-lg hover:bg-gray-100">Kembali</a>
       </div>
     </div>
   </div>

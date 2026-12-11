@@ -7,7 +7,7 @@ use App\Http\Controllers\UMKMController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\KategoriController;
 
-// Portal Publik (Akses: Semua)
+// Portal Publik
 Route::get('/', [PortalController::class, 'index'])->name('home');
 Route::get('/katalog', [PortalController::class, 'katalog'])->name('katalog');
 Route::get('/layanan', [PortalController::class, 'layanan'])->name('layanan');
@@ -16,9 +16,8 @@ Route::get('/umkm/{id}', [PortalController::class, 'detail'])
     ->name('umkm.detail');
 
 
-// Route::get('/umkm/{id}', [PortalController::class, 'detail'])->name('umkm.detail');
 Route::get('/umkm/{id}', [PortalController::class, 'detail'])
-    ->whereNumber('id')          // <-- kunci: hanya angka
+    ->whereNumber('id')     
     ->name('umkm.detail');
 
 // Autentikasi
@@ -28,7 +27,7 @@ Route::get('/register', [AuthController::class, 'showRegister'])->name('register
 Route::post('/register', [AuthController::class, 'register']);
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Dashboard UMKM (Akses: UMKM saja)
+// Dashboard UMKM (UMKM saja)
 Route::middleware(['umkm'])->group(function () {
     // Dashboard Ringkasan
     Route::get('/umkm/dashboard', [UMKMController::class, 'dashboard'])->name('umkm.dashboard');
@@ -46,12 +45,11 @@ Route::middleware(['umkm'])->group(function () {
     Route::get('/umkm/langganan', [UMKMController::class, 'langganan'])->name('umkm.langganan');
     Route::post('/umkm/langganan', [UMKMController::class, 'storeLangganan'])->name('umkm.langganan.store');
 
-    // Legacy (biarkan untuk wizard register)
     Route::get('/umkm/daftar-umkm', [UMKMController::class, 'create'])->name('umkm.create');
     Route::post('/umkm/daftar-umkm', [UMKMController::class, 'store'])->name('umkm.store');
 });
 
-// Dashboard Admin (Akses: Admin saja)
+// Dashboard Admin (Admin saja)
 Route::middleware(['admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
 

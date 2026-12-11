@@ -21,7 +21,7 @@ class AdminSeeder extends Seeder
             'created_at' => now(),
         ]);
 
-        // 2. Buat akun UMKM dummy (untuk demo login)
+        // 2. Buat akun UMKM dummy
         User::create([
             'nama'     => 'Budi Santoso',
             'email'    => 'umkm@umkmgo.com',
@@ -42,7 +42,7 @@ class AdminSeeder extends Seeder
             Kategori::create($k);
         }
 
-        // 4. Seed Paket Premium (untuk fitur langganan tampil di atas)
+        // 4. Seed Paket Premium
         PaketLangganan::create([
             'nama_paket'  => 'Premium Bulanan',
             'harga'       => 50000,
