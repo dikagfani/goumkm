@@ -26,7 +26,7 @@ if ($wa && str_starts_with($wa, '0')) $wa = '62' . substr($wa, 1);
       @endif
 
       <div class="p-6">
-        <span class="text-xs bg-indigo-100 text-indigo-600 px-2 py-1 rounded-full">
+        <span class="text-xs bg-maroon-100 text-maroon-700 px-2 py-1 rounded-full">
           {{ $umkm->kategori->nama_kategori ?? 'Umum' }}
         </span>
         @php
@@ -44,13 +44,24 @@ if ($wa && str_starts_with($wa, '0')) $wa = '62' . substr($wa, 1);
         <p class="text-gray-600 mt-3 whitespace-pre-line">{{ $umkm->deskripsi }}</p>
 
         <div class="mt-5 space-y-2 text-gray-700">
-          @if ($umkm->alamat) <p>📍 {{ $umkm->alamat }}</p> @endif
+          @if ($umkm->alamat)
+          <p>📍 {{ $umkm->alamat }}</p>
+          @endif
+
           @if ($umkm->instagram)
-          <p>📸 <a href="https://instagram.com/{{ $umkm->instagram }}" target="_blank"
-              class="text-pink-600 hover:underline">@{{ $umkm->instagram }}</a></p>
+          <p>
+            📸
+            <a href="https://instagram.com/{{ $umkm->instagram }}" target="_blank"
+              class="text-maroon-700 hover:underline font-medium">
+              {{ '@' . $umkm->instagram }}
+            </a>
+          </p>
+          @endif
+
+          @if ($umkm->no_whatsapp)
+          <p>📱 {{ $umkm->no_whatsapp }}</p>
           @endif
         </div>
-
         {{-- INTEGRASI INT-06: tautan keluar WA --}}
         <div class="mt-8 flex gap-3">
           @if ($wa)

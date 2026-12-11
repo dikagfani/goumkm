@@ -44,8 +44,6 @@ Route::middleware(['umkm'])->group(function () {
     // Legacy (biarkan untuk wizard register)
     Route::get('/umkm/daftar-umkm', [UMKMController::class, 'create'])->name('umkm.create');
     Route::post('/umkm/daftar-umkm', [UMKMController::class, 'store'])->name('umkm.store');
-    Route::get('/umkm/edit-profil', [UMKMController::class, 'edit'])->name('umkm.edit');
-    Route::put('/umkm/edit-profil', [UMKMController::class, 'update'])->name('umkm.update');
 });
 
 // Dashboard Admin (Akses: Admin saja)
