@@ -34,11 +34,10 @@
     <h3 class="font-bold mb-3">QR Code Pembayaran</h3>
     {{-- Placeholder QR — ganti dengan QRIS asli saat produksi --}}
     <div class="bg-gray-100 rounded-lg p-8 text-center">
-      <div class="text-6xl mb-2">📱</div>
-      <p class="text-sm text-gray-600">Scan QR untuk transfer</p>
-      <p class="text-xs text-gray-400 mt-2">Atau transfer ke:</p>
-      <p class="font-bold text-maroon-700">BCA 1234567890</p>
-      <p class="text-sm">a.n. UMKMGo</p>
+      <img src="{{ asset('images/qr-payment.png') }}"
+        alt="QR Code Pembayaran"
+        class="w-64 h-64 object-contain mx-auto mb-4">
+      <p class="text-sm text-gray-600">Scan QR di atas untuk transfer</p>
     </div>
   </div>
   <div class="bg-white rounded-xl shadow-sm p-6">
@@ -79,11 +78,10 @@
   <div class="bg-white rounded-xl shadow-sm p-6">
     <h3 class="font-bold mb-3">QR Code Pembayaran</h3>
     <div class="bg-gray-100 rounded-lg p-8 text-center">
-      <div class="text-6xl mb-2">📱</div>
-      <p class="text-sm text-gray-600">Scan QR untuk transfer</p>
-      <p class="text-xs text-gray-400 mt-2">Atau transfer ke:</p>
-      <p class="font-bold text-maroon-700">BCA 1234567890</p>
-      <p class="text-sm">a.n. UMKMGo</p>
+      <img src="{{ asset('images/qr-payment.png') }}"
+        alt="QR Code Pembayaran"
+        class="w-64 h-64 object-contain mx-auto mb-4">
+      <p class="text-sm text-gray-600">Scan QR di atas untuk transfer</p>
     </div>
   </div>
   <div class="bg-white rounded-xl shadow-sm p-6">

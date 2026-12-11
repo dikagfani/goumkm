@@ -25,11 +25,11 @@ class UMKMSampleSeeder extends Seeder
         }
 
         $data = [
-            ['Sambel Bu Tini', $kuliner, 'Sambel rumahan level pedas, sudah 5 tahun melayani pelanggan.', 'Jl. Mekar No. 12', '081234567801', 'sambelbutini', 'terverifikasi'],
-            ['Batik Cantika', $fashion, 'Batik tulis motif khas, cocok untuk seragam & acara formal.', 'Jl. Batik Raya No. 8', '081234567802', 'batikcantika', 'terverifikasi'],
-            ['Kerajinan Rotan Mas Joko', $kerajinan, 'Keranjang & tas rotan handmade untuk ekspor.', 'Jl. Industri No. 3', '081234567803', 'rotanmasjoko', 'terverifikasi'],
-            ['Kopi Senja', $kuliner, 'Kopi susu gula aren kekinian, tempat nongkrong asik.', 'Jl. Sunset No. 21', '081234567804', 'kopisenja', 'terverifikasi'],
-            ['Catering Berkah', $kuliner, 'Katering harian & paket acara. (Masih menunggu verifikasi admin)', 'Jl. Rasa No. 5', '081234567805', 'cateringberkah', 'menunggu'],
+            ['Sambel Bu Tini',              $kuliner,   'Sambel rumahan level pedas, sudah 5 tahun melayani pelanggan.', 'Jl. Mekar No. 12',    '081234567801', 'sambelbutini',  'terverifikasi', 'umkm1.jpg'],
+            ['Batik Cantika',               $fashion,   'Batik tulis motif khas, cocok untuk seragam & acara formal.',   'Jl. Batik Raya No. 8', '081234567802', 'batikcantika',  'terverifikasi', 'umkm2.jpg'],
+            ['Kerajinan Rotan Mas Joko',    $kerajinan, 'Keranjang & tas rotan handmade untuk ekspor.',                   'Jl. Industri No. 3',   '081234567803', 'rotanmasjoko',  'terverifikasi', 'umkm3.jpg'],
+            ['Kopi Senja',                  $kuliner,   'Kopi susu gula aren kekinian, tempat nongkrong asik.',           'Jl. Sunset No. 21',    '081234567804', 'kopisenja',     'terverifikasi', 'umkm4.jpg'],
+            ['Catering Berkah',             $kuliner,   'Katering harian & paket acara. (Masih menunggu verifikasi)',    'Jl. Rasa No. 5',       '081234567805', 'cateringberkah', 'menunggu',      'umkm5.jpg'],
         ];
 
         foreach ($data as $d) {
