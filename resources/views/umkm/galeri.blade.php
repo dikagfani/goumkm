@@ -13,11 +13,8 @@
         class="w-full bg-gray-100 border rounded-lg px-4 py-3 focus:ring-2 focus:ring-maroon-500 outline-none">
     </div>
     <div>
-      <label class="flex items-center justify-center gap-2 bg-gray-100 border-2 border-dashed rounded-xl py-10 cursor-pointer text-gray-500 hover:border-maroon-400 transition">
-        <input type="file" name="foto" accept="image/*" required class="hidden">
-        <span class="text-3xl">📤</span>
-        <span>Klik untuk unggah foto (JPG/PNG, maks 2MB)</span>
-      </label>
+      <x-upload-input name="foto" label="Unggah Foto Baru" accept="image/*" :max-mb="2"
+        hint="Klik atau seret foto (JPG/PNG, maks 2MB)" />
     </div>
     <div class="flex justify-end">
       <button class="bg-maroon-700 hover:bg-maroon-800 text-white px-6 py-2 rounded-full font-medium">Unggah</button>

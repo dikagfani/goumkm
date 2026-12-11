@@ -46,11 +46,10 @@
     <form method="POST" action="{{ route('umkm.langganan.store') }}" enctype="multipart/form-data" class="space-y-4">
       @csrf
       <input type="hidden" name="id_paket" id="selectedPaket" value="{{ $paket->first()->id_paket }}">
-      <label class="flex items-center justify-center gap-2 bg-gray-100 border-2 border-dashed rounded-xl py-8 cursor-pointer text-gray-500 hover:border-maroon-400">
-        <input type="file" name="bukti" accept="image/*,application/pdf" required class="hidden">
-        <span class="text-2xl">📤</span>
-        <span>Unggah bukti transfer</span>
-      </label>
+      <div>
+        <x-upload-input name="bukti" label="Unggah Bukti Transfer" accept="image/*,application/pdf" :max-mb="2"
+          hint="Klik atau seret bukti (JPG/PNG/PDF, maks 2MB)" />
+      </div>
       <button class="w-full bg-maroon-700 hover:bg-maroon-800 text-white py-3 rounded-full font-semibold">Kirim Bukti</button>
     </form>
   </div>
@@ -92,11 +91,10 @@
     <form method="POST" action="{{ route('umkm.langganan.store') }}" enctype="multipart/form-data" class="space-y-4">
       @csrf
       <input type="hidden" name="id_paket" id="selectedPaket" value="{{ $paket->first()->id_paket }}">
-      <label class="flex items-center justify-center gap-2 bg-gray-100 border-2 border-dashed rounded-xl py-8 cursor-pointer text-gray-500 hover:border-maroon-400">
-        <input type="file" name="bukti" accept="image/*,application/pdf" required class="hidden">
-        <span class="text-2xl">📤</span>
-        <span>Unggah bukti transfer</span>
-      </label>
+      <div>
+        <x-upload-input name="bukti" label="Unggah Bukti Transfer" accept="image/*,application/pdf" :max-mb="2"
+          hint="Klik atau seret bukti (JPG/PNG/PDF, maks 2MB)" />
+      </div>
       <button class="w-full bg-maroon-700 hover:bg-maroon-800 text-white py-3 rounded-full font-semibold">Kirim Bukti</button>
     </form>
   </div>
