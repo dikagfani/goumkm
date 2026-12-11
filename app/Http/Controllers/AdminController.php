@@ -116,7 +116,15 @@ class AdminController extends Controller
     public function detailUMKM($id)
     {
         $umkms = UMKM::with(['kategori', 'langganans.paketLangganan', 'fotoUmkms'])->latest()->get();
-        $selectedUmkm = UMKM::with(['kategori', 'langganans.paketLangganan.pembayarans', 'fotoUmkms'])->findOrFail($id);
+
+        // ✅ Pisahkan eager loading: paketLangganan dan pembayarans adalah "saudara", bukan parent-child
+        $selectedUmkm = UMKM::with([
+            'kategori',
+            'langganans.paketLangganan',
+            'langganans.pembayarans',   // ⬅️ pembayarans dari Langganan, bukan PaketLangganan
+            'fotoUmkms',
+        ])->findOrFail($id);
+
         return view('admin.kelola-umkm', compact('umkms', 'selectedUmkm'));
     }
 }
