@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PortalController;
 use App\Http\Controllers\UMKMController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\LanggananController;
 
 // Portal Publik (Akses: Semua)
 Route::get('/', [PortalController::class, 'index'])->name('home');
@@ -27,6 +28,10 @@ Route::middleware(['umkm'])->group(function () {
     Route::post('/umkm/daftar-umkm', [UMKMController::class, 'store'])->name('umkm.store');
     Route::get('/umkm/edit-profil', [UMKMController::class, 'edit'])->name('umkm.edit');
     Route::put('/umkm/edit-profil', [UMKMController::class, 'update'])->name('umkm.update');
+
+    Route::get('/umkm/langganan', [LanggananController::class, 'index'])->name('umkm.langganan');
+    Route::post('/umkm/langganan', [LanggananController::class, 'store'])->name('umkm.langganan.store');
+    Route::get('/umkm/langganan/lewati', [LanggananController::class, 'skip'])->name('umkm.langganan.skip');
 });
 
 // Dashboard Admin (Akses: Admin saja)
