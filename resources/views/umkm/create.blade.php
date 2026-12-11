@@ -35,13 +35,10 @@
         <input type="text" name="instagram" value="{{ old('instagram') }}" class="w-full bg-gray-100 border rounded-lg px-3 py-3 focus:ring-2 focus:ring-maroon-500 outline-none" placeholder="ex: @absc_">
       </div>
     </div>
-    <div>
-      <label class="block text-sm font-medium mb-1">Upload Gambar</label>
-      <label class="flex items-center justify-center gap-2 bg-gray-100 border-2 border-dashed rounded-xl py-6 cursor-pointer text-gray-500 hover:border-maroon-400">
-        <input type="file" name="foto" accept="image/*" class="hidden">
-        📤 Klik untuk unggah (JPG/PNG, maks 2MB)
-      </label>
-    </div>
+
+    <x-upload-input name="foto" label="Upload Gambar" accept="image/*" :max-mb="2"
+      hint="Klik atau seret foto usaha (JPG/PNG, maks 2MB)" />
+
     @if ($errors->any())<p class="text-red-600 text-sm">{{ $errors->first() }}</p>@endif
     <button class="w-full bg-maroon-700 hover:bg-maroon-800 text-white py-3 rounded-full font-semibold">Lanjut</button>
   </form>

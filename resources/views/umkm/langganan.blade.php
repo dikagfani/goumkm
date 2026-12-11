@@ -20,13 +20,8 @@
     </label>
     @endforeach
 
-    <div>
-      <label class="block text-sm font-medium mb-1">Unggah Bukti Transfer</label>
-      <label class="flex items-center justify-center gap-2 bg-gray-100 border-2 border-dashed rounded-xl py-5 cursor-pointer text-gray-500">
-        <input type="file" name="bukti" accept="image/*,.pdf" class="hidden">
-        📤 Bukti pembayaran (JPG/PNG/PDF)
-      </label>
-    </div>
+    <x-upload-input name="bukti" label="Unggah Bukti Transfer" accept="image/*,application/pdf" :max-mb="2"
+      hint="Klik atau seret bukti bayar (JPG/PNG/PDF, maks 2MB)" />
     @if ($errors->any())<p class="text-red-600 text-sm">{{ $errors->first() }}</p>@endif
 
     <button class="w-full bg-maroon-700 hover:bg-maroon-800 text-white py-3 rounded-full font-semibold">Langganan Sekarang</button>

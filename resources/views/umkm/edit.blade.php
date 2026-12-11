@@ -57,12 +57,8 @@
       </div>
     </div>
 
-    <div>
-      <label class="block text-sm font-medium mb-1">Tambah Foto Baru (opsional)</label>
-      <input type="file" name="foto" accept="image/*"
-        class="w-full border rounded-lg px-3 py-2 text-sm">
-    </div>
-
+    <x-upload-input name="foto" label="Tambah Foto Baru (opsional)" accept="image/*" :max-mb="2"
+      hint="Klik atau seret foto baru (JPG/PNG, maks 2MB)" />
     <div class="bg-yellow-50 border border-yellow-200 text-yellow-700 rounded-lg p-3 text-sm">
       ⚠️ Menyimpan perubahan akan mereset status verifikasi ke <strong>"Menunggu"</strong> dan perlu di-approve ulang oleh admin.
     </div>
