@@ -70,7 +70,7 @@
         </a>
         @endif
       </div>
-      
+
     </div>
   </nav>
 
@@ -93,61 +93,14 @@
   </main>
 
   {{-- FOOTER --}}
-  <footer class="bg-gray-50 border-t border-gray-200 mt-16">
-    <div class="max-w-7xl mx-auto px-6 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
-        {{-- Logo --}}
-        <div class="md:col-span-1">
-          <a href="{{ route('home') }}" class="bg-maroon-700 text-white font-bold px-6 py-2 rounded-full inline-block">UMKMGo</a>
-        </div>
-
-        {{-- Kolom 1 --}}
-        <div>
-          <h4 class="font-bold text-gray-900 mb-3">Tentang</h4>
-          <ul class="space-y-2 text-sm text-gray-600">
-            <li><a href="#" class="hover:text-maroon-700">Tentang Kami</a></li>
-            <li><a href="{{ route('layanan') }}" class="hover:text-maroon-700">Layanan</a></li>
-            <li><a href="#" class="hover:text-maroon-700">Karir</a></li>
-          </ul>
-        </div>
-
-        {{-- Kolom 2 --}}
-        <div>
-          <h4 class="font-bold text-gray-900 mb-3">Bantuan</h4>
-          <ul class="space-y-2 text-sm text-gray-600">
-            <li><a href="#" class="hover:text-maroon-700">FAQ</a></li>
-            <li><a href="#" class="hover:text-maroon-700">Hubungi Kami</a></li>
-            <li><a href="#" class="hover:text-maroon-700">Syarat & Ketentuan</a></li>
-          </ul>
-        </div>
-
-        {{-- Kolom 3 --}}
-        <div>
-          <h4 class="font-bold text-gray-900 mb-3">Kategori</h4>
-          <ul class="space-y-2 text-sm text-gray-600">
-            @foreach (\App\Models\Kategori::limit(4)->get() as $k)
-            <li><a href="{{ route('home', ['kategori' => $k->id_kategori]) }}" class="hover:text-maroon-700">{{ $k->nama_kategori }}</a></li>
-            @endforeach
-          </ul>
-        </div>
-
-        {{-- Kolom 4 --}}
-        <div>
-          <h4 class="font-bold text-gray-900 mb-3">Ikuti Kami</h4>
-          <ul class="space-y-2 text-sm text-gray-600">
-            <li><a href="#" class="hover:text-maroon-700">Instagram</a></li>
-            <li><a href="#" class="hover:text-maroon-700">Facebook</a></li>
-            <li><a href="#" class="hover:text-maroon-700">Twitter</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="border-t border-gray-200 mt-8 pt-6 text-center text-sm text-gray-500">
-        Copyright © {{ date('Y') }} UMKMGo. All rights reserved.
-      </div>
+  {{-- FOOTER SEDERHANA --}}
+  <footer class="bg-white border-t border-gray-200 mt-16">
+    <div class="max-w-7xl mx-auto px-6 py-8 text-center">
+      <p class="text-sm text-gray-500">
+        Copyright &copy; {{ date('Y') }} UMKMGo. All rights reserved.
+      </p>
     </div>
   </footer>
-
   @yield('scripts')
 </body>
 
