@@ -10,10 +10,11 @@ use App\Http\Controllers\KategoriController;
 
 // Portal Publik (Akses: Semua)
 Route::get('/', [PortalController::class, 'index'])->name('home');
+Route::get('/katalog', [PortalController::class, 'katalog'])->name('katalog');
+Route::get('/layanan', [PortalController::class, 'layanan'])->name('layanan');
 Route::get('/umkm/{id}', [PortalController::class, 'detail'])
     ->whereNumber('id')
     ->name('umkm.detail');
-Route::get('/layanan', [PortalController::class, 'layanan'])->name('layanan');
 
 // Autentikasi
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
