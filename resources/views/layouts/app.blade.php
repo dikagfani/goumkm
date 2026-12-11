@@ -6,6 +6,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>@yield('title', config('umkmgo.nama_aplikasi'))</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: {
+              50: '#FBF0F1',
+              100: '#F6DDE0',
+              200: '#EAB9BF',
+              300: '#DB8C95',
+              400: '#C55C69',
+              500: '#A83A49',
+              600: '#8B2635',
+              700: '#6E1423',
+              800: '#540F1A',
+              900: '#3D0A12'
+            },
+            gold: {
+              300: '#E3C77A',
+              400: '#D4AF37',
+              500: '#C89B3C',
+              600: '#A67C22'
+            }
+          }
+        }
+      }
+    }
+  </script>
 </head>
 
 <body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
