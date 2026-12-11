@@ -2,31 +2,37 @@
 
 return [
     'nama_aplikasi' => 'UMKMGo',
-    'wa_konsultasi' => env('WA_KONSULTASI', '6281234567890'), // nomor admin/platform
+    'wa_konsultasi' => env('WA_KONSULTASI', '6282281132044'),
     'deskripsi_layanan' => [
         [
-            'nama' => 'Jasa Edit Logo',
-            'deskripsi' => 'Desain & redesign logo profesional untuk identitas usaha Anda.',
+            'nama' => 'Desain Logo',
+            'deskripsi' => 'Desain & redesign logo profesional untuk identitas visual usaha Anda.',
             'estimasi' => 'Mulai Rp150.000',
             'emoji' => '🎨',
+            'gambar' => 'desain-logo.jpg'
         ],
         [
-            'nama' => 'Pembuatan Katalog Digital',
-            'deskripsi' => 'Katalog produk menarik siap dibagikan via WhatsApp & Instagram.',
-            'estimasi' => 'Mulai Rp200.000',
-            'emoji' => '📖',
+            'nama' => 'Foto Katalog Produk',
+            'deskripsi' => 'Sesi foto produk profesional untuk katalog, Instagram, dan marketplace.',
+            'estimasi' => 'Mulai Rp250.000',
+            'emoji' => '📸',
+            'gambar' => 'foto-katalog-produk.jpg'
         ],
         [
-            'nama' => 'Premium Listing',
-            'deskripsi' => 'UMKM Anda tampil di posisi paling atas pada katalog publik.',
-            'estimasi' => 'Rp50.000/bulan',
-            'emoji' => '⭐',
+            'nama' => 'Pembuatan Video Promosi',
+            'deskripsi' => 'Video promosi singkat dan menarik untuk Reels, TikTok, atau WhatsApp.',
+            'estimasi' => 'Mulai Rp300.000',
+            'emoji' => '🎬',
+            'gambar' => 'pembuatan-video-promosi.jpg'
+
         ],
         [
-            'nama' => 'Konsultasi Digitalisasi',
-            'deskripsi' => 'Pendampingan mengelola media sosial & katalog usaha.',
-            'estimasi' => 'Gratis untuk UMKM terdaftar',
-            'emoji' => '💬',
+            'nama' => 'Desain Banner',
+            'deskripsi' => 'Desain banner digital untuk Instagram Story, Feed, atau spanduk promosi.',
+            'estimasi' => 'Mulai Rp100.000',
+            'emoji' => '🖼️',
+            'gambar' => 'desain-banner.jpg'
+
         ],
     ],
 ];
