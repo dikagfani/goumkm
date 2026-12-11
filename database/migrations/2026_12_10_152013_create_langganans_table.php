@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('id_paket')->constrained('paket_langganans', 'id_paket')->onDelete('cascade');
             $table->date('tanggal_mulai');
             $table->date('tanggal_berakhir');
-            $table->enum('status_langganan', ['menunggu', 'aktif', 'berakhir'])->default('menunggu');
+            $table->enum('status_langganan', ['menunggu', 'aktif', 'berakhir', 'ditolak'])->default('menunggu');
             $table->timestamps();
         });
     }
