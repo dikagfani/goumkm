@@ -41,19 +41,16 @@
   {{-- NAVBAR --}}
   <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      {{-- Logo --}}
       <a href="{{ route('home') }}" class="bg-maroon-700 text-white font-bold px-6 py-2 rounded-full hover:bg-maroon-800 transition">
         UMKMGo
       </a>
 
-      {{-- Menu Tengah --}}
       <div class="flex items-center gap-6 text-sm font-medium">
-        <a href="{{ route('home') }}" class="text-gray-600 hover:text-maroon-700">Beranda</a>
-        <a href="{{ route('home') }}" class="text-gray-600 hover:text-maroon-700">UMKM</a>
+        <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'text-maroon-700 font-bold' : 'text-gray-600 hover:text-maroon-700' }}">Beranda</a>
+        <a href="{{ route('katalog') }}" class="{{ request()->routeIs('katalog') ? 'text-maroon-700 font-bold' : 'text-gray-600 hover:text-maroon-700' }}">UMKM</a>
         <a href="{{ route('layanan') }}" class="{{ request()->routeIs('layanan') ? 'text-maroon-700 font-bold' : 'text-gray-600 hover:text-maroon-700' }}">Layanan</a>
       </div>
 
-      {{-- Kanan: User --}}
       <div class="flex items-center gap-3">
         @if (session('user_id'))
         <span class="text-sm text-gray-600 hidden sm:inline">Halo, {{ session('nama') }}</span>
@@ -73,7 +70,7 @@
       </div>
     </div>
   </nav>
-
+  
   {{-- FLASH MESSAGE --}}
   <div class="max-w-7xl mx-auto w-full px-4">
     @if (session('success'))
@@ -147,7 +144,7 @@
       </div>
     </div>
   </footer>
-  
+
   @yield('scripts')
 </body>
 
