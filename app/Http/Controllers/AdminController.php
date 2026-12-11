@@ -91,11 +91,17 @@ class AdminController extends Controller
 
         return back()->with('success', "Langganan '{$langganan->umkm->nama_umkm}' aktif sampai " . $akhir->format('d M Y'));
     }
+
     public function rejectPembayaran($id)
     {
-        $pembayaran = Pembayaran::findOrFail($id);
+        $pembayaran = Pembayaran::with('langganan')->findOrFail($id);
+
+        // 1. Tandai pembayaran ditolak
         $pembayaran->update(['status_pembayaran' => 'ditolak']);
 
-        return back()->with('error', 'Pembayaran ditolak. UMKM dapat upload ulang.');
+        // 2. Sinkronkan: tolak juga langganannya
+        $pembayaran->langganan->update(['status_langganan' => 'ditolak']);
+
+        return back()->with('error', 'Pembayaran ditolak. UMKM dapat upload ulang bukti transfer.');
     }
 }
