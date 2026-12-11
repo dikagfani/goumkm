@@ -55,9 +55,7 @@
         <a href="{{ route('admin.dashboard') }}"
           class="bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">Dashboard Admin</a>
         @else
-        <a href="{{ route('umkm.dashboard') }}"
-          class="bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">Dashboard</a>
-        @endif
+        <a href="{{ route('umkm.dashboard') }}" class="bg-maroon-700 hover:bg-maroon-800 text-white px-3 py-1.5 rounded-lg">Dashboard</a> @endif
         <a href="{{ route('logout') }}" class="text-red-500 hover:underline">Logout</a>
         @else
         <a href="{{ route('login') }}" class="px-3 py-1.5 rounded-lg border border-indigo-600 text-indigo-600 hover:bg-indigo-50">Masuk</a>
