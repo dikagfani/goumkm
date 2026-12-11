@@ -18,7 +18,7 @@ class AdminController extends Controller
         $stats = [
             'total_umkm'        => UMKM::count(),
             'umkm_menunggu'     => UMKM::where('status_verifikasi', 'menunggu')->count(),
-            'umkm_terverifikasi'=> UMKM::where('status_verifikasi', 'terverifikasi')->count(),
+            'umkm_terverifikasi' => UMKM::where('status_verifikasi', 'terverifikasi')->count(),
             'total_kategori'    => Kategori::count(),
             'bayar_menunggu'    => Pembayaran::where('status_pembayaran', 'menunggu')->count(),
         ];
@@ -61,5 +61,46 @@ class AdminController extends Controller
 
         return redirect()->back()
             ->with('error', "UMKM '{$umkm->nama_umkm}' ditolak.");
+    }
+
+    public function verifikasiPembayaran()
+    {
+        $pembayarans = Pembayaran::where('status_pembayaran', 'menunggu')
+            ->with(['langganan.umkm.user', 'langganan.paketLangganan'])
+            ->latest()
+            ->get();
+
+        return view('admin.verifikasi-pembayaran', compact('pembayarans'));
+    }
+
+    public function approvePembayaran($id)
+    {
+        $pembayaran = Pembayaran::with('langganan')->findOrFail($id);
+        $langganan  = $pembayaran->langganan;
+        $paket      = $langganan->paketLangganan;
+
+        \Illuminate\Support\Facades\DB::transaction(function () use ($pembayaran, $langganan, $paket) {
+            // 1. Tandai pembayaran berhasil
+            $pembayaran->update(['status_pembayaran' => 'berhasil']);
+
+            // 2. Aktifkan langganan & hitung tanggal berakhir dari durasi paket
+            $mulai = \Carbon\Carbon::today();
+            $akhir = $mulai->copy()->addMonths($paket->durasi);
+            $langganan->update([
+                'tanggal_mulai'    => $mulai,
+                'tanggal_berakhir' => $akhir,
+                'status_langganan' => 'aktif',
+            ]);
+        });
+
+        return back()->with('success', "Langganan '{$langganan->umkm->nama_umkm}' aktif sampai {$akhir->format('d M Y')}.");
+    }
+
+    public function rejectPembayaran($id)
+    {
+        $pembayaran = Pembayaran::findOrFail($id);
+        $pembayaran->update(['status_pembayaran' => 'ditolak']);
+
+        return back()->with('error', 'Pembayaran ditolak. UMKM dapat upload ulang.');
     }
 }

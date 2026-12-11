@@ -40,4 +40,7 @@ Route::middleware(['admin'])->group(function () {
     Route::get('/admin/verifikasi-umkm', [AdminController::class, 'verifikasiUMKM'])->name('admin.verifikasi.umkm');
     Route::post('/admin/verifikasi-umkm/{id}/approve', [AdminController::class, 'approveUMKM'])->name('admin.approve.umkm');
     Route::post('/admin/verifikasi-umkm/{id}/reject', [AdminController::class, 'rejectUMKM'])->name('admin.reject.umkm');
+    Route::get('/admin/verifikasi-pembayaran', [AdminController::class, 'verifikasiPembayaran'])->name('admin.verifikasi.pembayaran');
+    Route::post('/admin/verifikasi-pembayaran/{id}/approve', [AdminController::class, 'approvePembayaran'])->name('admin.approve.pembayaran');
+    Route::post('/admin/verifikasi-pembayaran/{id}/reject', [AdminController::class, 'rejectPembayaran'])->name('admin.reject.pembayaran');
 });
