@@ -1,5 +1,5 @@
 @extends('layouts.umkm')
-@section('title', 'Galeri Foto — UMKMGo')
+@section('title', 'Galeri Foto')
 @section('page_title', 'Galeri Foto')
 
 @section('content')

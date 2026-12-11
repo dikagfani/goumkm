@@ -1,5 +1,5 @@
-@extends('layouts.app')
-@section('title', 'Verifikasi Pembayaran — Admin')
+@extends('layouts.admin')
+@section('title', 'Verifikasi Pembayaran')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 py-10">

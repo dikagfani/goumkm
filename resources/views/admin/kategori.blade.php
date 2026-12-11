@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Kategori — Admin')
+@section('title', 'Kategori')
 @section('page_title', 'Kategori')
 
 @section('content')

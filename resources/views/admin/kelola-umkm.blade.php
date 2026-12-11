@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Kelola UMKM — Admin')
+@section('title', 'Kelola UMKM')
 @section('page_title', 'Kelola UMKM')
 
 @section('content')

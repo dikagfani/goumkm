@@ -1,5 +1,5 @@
 @extends('layouts.auth')
-@section('title','Profil UMKM — UMKMGo')
+@section('title','Profil UMKM')
 @section('panel_title','Selamat Datang')
 
 @section('content')

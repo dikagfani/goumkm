@@ -1,5 +1,5 @@
 @extends('layouts.umkm')
-@section('title', 'Profil UMKM — UMKMGo')
+@section('title', 'Profil UMKM')
 @section('page_title', 'Profil UMKM')
 
 @section('content')
