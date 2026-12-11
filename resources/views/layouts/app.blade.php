@@ -55,22 +55,25 @@
         @if (session('user_id'))
         <span class="text-sm text-gray-600 hidden sm:inline">Halo, {{ session('nama') }}</span>
         @if (session('role') === 'admin')
-        <a href="{{ route('admin.dashboard') }}" class="bg-maroon-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-maroon-800">Dashboard</a>
+        <a href="{{ route('admin.dashboard') }}" class="bg-maroon-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-maroon-800 transition">Dashboard</a>
         @else
-        <a href="{{ route('umkm.dashboard') }}" class="bg-maroon-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-maroon-800">Dashboard</a>
+        <a href="{{ route('umkm.dashboard') }}" class="bg-maroon-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-maroon-800 transition">Dashboard</a>
         @endif
         <a href="{{ route('logout') }}" class="text-red-600 hover:underline text-sm">Logout</a>
         @else
-        <a href="{{ route('login') }}" class="text-gray-600 hover:text-maroon-700">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-          </svg>
+        {{-- Tombol untuk Pengunjung (Belum Login) --}}
+        <a href="{{ route('login') }}" class="text-maroon-700 font-semibold hover:underline px-2 py-2">
+          Masuk
+        </a>
+        <a href="{{ route('register') }}" class="bg-maroon-700 hover:bg-maroon-800 text-white px-5 py-2 rounded-full font-semibold transition shadow-sm">
+          Daftar
         </a>
         @endif
       </div>
+      
     </div>
   </nav>
-  
+
   {{-- FLASH MESSAGE --}}
   <div class="max-w-7xl mx-auto w-full px-4">
     @if (session('success'))
