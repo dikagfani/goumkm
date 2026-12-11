@@ -57,7 +57,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5 text-sm">
         @if ($umkm->alamat) <div>📍 {{ $umkm->alamat }}</div> @endif
         @if ($umkm->no_whatsapp) <div>📱 {{ $umkm->no_whatsapp }}</div> @endif
-        @if ($umkm->instagram) <div>📸 @{{ $umkm->instagram }}</div> @endif
+        @if ($umkm->instagram) <div>📸 {{ '@' . $umkm->instagram }}</div> @endif
       </div>
     </div>
   </div>
