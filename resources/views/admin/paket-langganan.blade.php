@@ -149,7 +149,7 @@
     modal.classList.remove('flex');
   }
 
-  // ⬇️ Event delegation untuk tombol Edit (baca dari data-*)
+  // Event delegation untuk tombol Edit (baca dari data-*)
   document.querySelectorAll('.edit-paket').forEach(btn => {
     btn.addEventListener('click', () => {
       openModal({
