@@ -24,7 +24,7 @@
       </div>
     </div>
     <div class="rounded-2xl overflow-hidden aspect-[4/3]">
-      <img src="{{ asset('images/hero/hero-umkm.jpg') }}"
+      <img src="{{ asset('images/hero/hero-umkm.webp') }}"
         alt="Digitalisasi UMKM"
         class="w-full h-full object-cover">
     </div>

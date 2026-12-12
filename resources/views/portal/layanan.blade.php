@@ -15,7 +15,7 @@
       </p>
     </div>
     <div class="rounded-2xl overflow-hidden aspect-[4/3]">
-      <img src="{{ asset('images/hero/hero-layanan.jpg') }}"
+      <img src="{{ asset('images/hero/hero-layanan.webp') }}"
         alt="Layanan Digitalisasi"
         class="w-full h-full object-cover">
     </div>
@@ -90,8 +90,12 @@
           </a>
           @else
           <a href="{{ route('register') }}"
-            class="block w-full bg-maroon-700 hover:bg-maroon-800 text-white text-center py-3 rounded-full font-semibold">
-            🔒 Daftar UMKM untuk Memesan
+            class="inline-flex items-center justify-center gap-2 w-full bg-maroon-700 hover:bg-maroon-800 text-white text-center py-3 rounded-full font-semibold">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Daftar UMKM untuk Memesan</span>
           </a>
           <p class="text-xs text-gray-500 text-center mt-2">Pemesanan layanan khusus untuk UMKM terdaftar.</p>
           @endif
