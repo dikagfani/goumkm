@@ -31,7 +31,7 @@
           <div class="flex gap-2">
             {{-- Tombol Edit pakai data-attributes (aman dari karakter khusus) --}}
             <button type="button"
-              class="btn-edit text-blue-600 hover:underline text-sm"
+              class="btn-edit text-blue-600 hover:text-blue-800 text-xs font-semibold"
               data-id="{{ $k->id_kategori }}"
               data-nama="{{ $k->nama_kategori }}"
               data-deskripsi="{{ $k->deskripsi }}">
@@ -41,7 +41,7 @@
               onsubmit="return confirm('Hapus kategori ini?')">
               @csrf
               @method('DELETE')
-              <button class="text-red-600 hover:underline text-sm">Hapus</button>
+              <button class="text-red-600 hover:text-red-800 text-xs font-semibold">Hapus</button>
             </form>
           </div>
         </td>

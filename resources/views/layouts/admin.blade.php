@@ -38,7 +38,7 @@
 
 <body class="bg-gray-50 min-h-screen flex">
 
-  {{-- SIDEBAR --}}
+  <!--SIDEBAR -->
   <aside class="w-64 bg-white border-r border-gray-200 flex flex-col min-h-screen">
     {{-- Logo --}}
     <div class="p-6 border-b border-gray-200">
@@ -49,7 +49,7 @@
       </a>
     </div>
 
-    {{-- Menu --}}
+    <!--Menu -->
     <nav class="flex-1 p-4 space-y-2">
       <a href="{{ route('admin.dashboard') }}"
         class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-maroon-700 text-white' : 'text-gray-700 hover:bg-gray-100' }}">
@@ -67,8 +67,14 @@
         class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.kategori*') ? 'bg-maroon-700 text-white' : 'text-gray-700 hover:bg-gray-100' }}">
         <span>|</span> Kategori
       </a>
+      <a href="{{ route('admin.paket') }}"
+        class="flex items-center gap-3 px-4 py-3 rounded-lg {{ request()->routeIs('admin.paket*') ? 'bg-maroon-700 text-white' : 'text-gray-700 hover:bg-gray-100' }}">
+        <span>|</span> Paket Langganan
+      </a>
     </nav>
-    {{-- Logout --}}
+
+
+    <!--Logout-->
     <div class="p-4 border-t border-gray-200">
       <a href="{{ route('logout') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-red-600 hover:bg-red-50">
         <span>|</span> Logout
@@ -76,7 +82,7 @@
     </div>
   </aside>
 
-  {{-- MAIN CONTENT --}}
+  <!--MAIN CONTENT-->
   <div class="flex-1 flex flex-col">
     {{-- Header --}}
     <header class="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between">
@@ -90,7 +96,7 @@
       </div>
     </header>
 
-    {{-- Flash Messages --}}
+    <!--Flash Messages}} -->
     <div class="px-8 py-4">
       @if (session('success'))
       <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg">{{ session('success') }}</div>
@@ -100,7 +106,7 @@
       @endif
     </div>
 
-    {{-- Content --}}
+    <!--Content-->
     <main class="flex-1 px-8 pb-8">
       @yield('content')
     </main>

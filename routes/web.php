@@ -6,6 +6,7 @@ use App\Http\Controllers\PortalController;
 use App\Http\Controllers\UMKMController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\PaketLanggananController;
 
 // Portal Publik
 Route::get('/', [PortalController::class, 'index'])->name('home');
@@ -71,6 +72,12 @@ Route::middleware(['admin'])->group(function () {
     Route::delete('/admin/kategori/{id}', [KategoriController::class, 'destroy'])->name('admin.kategori.destroy');
 
     Route::delete('/admin/kelola-umkm/{id}', [AdminController::class, 'hapusUMKM'])->name('admin.kelola.umkm.delete');
+
+    // Paket Langganan
+    Route::get('/admin/paket-langganan', [PaketLanggananController::class, 'index'])->name('admin.paket');
+    Route::post('/admin/paket-langganan', [PaketLanggananController::class, 'store'])->name('admin.paket.store');
+    Route::put('/admin/paket-langganan/{id}', [PaketLanggananController::class, 'update'])->name('admin.paket.update');
+    Route::delete('/admin/paket-langganan/{id}', [PaketLanggananController::class, 'destroy'])->name('admin.paket.delete');
 });
 
 Route::get('/bukti/{filename}', [AdminController::class, 'lihatBukti'])
