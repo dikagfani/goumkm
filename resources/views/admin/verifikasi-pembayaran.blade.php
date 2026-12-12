@@ -51,12 +51,12 @@
         <form method="POST" action="{{ route('admin.approve.pembayaran', $p->id_pembayaran) }}"
           onsubmit="return confirm('Setujui pembayaran ini? Langganan akan otomatis aktif.')">
           @csrf
-          <button class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium">✅ Terima</button>
+          <button class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium">Terima</button>
         </form>
         <form method="POST" action="{{ route('admin.reject.pembayaran', $p->id_pembayaran) }}"
           onsubmit="return confirm('Tolak pembayaran ini?')">
           @csrf
-          <button class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium">❌ Tolak</button>
+          <button class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium">Tolak</button>
         </form>
       </div>
     </div>

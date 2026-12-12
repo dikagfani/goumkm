@@ -67,7 +67,7 @@
           <img src="{{ asset('uploads/foto/' . $umkm->fotoUmkms->first()->nama_file) }}"
             alt="{{ $umkm->nama_umkm }}" class="w-full h-full object-cover">
           @else
-          <div class="w-full h-full flex items-center justify-center text-5xl">🏪</div>
+          <div class="w-full h-full flex items-center justify-center text-5xl">|</div>
           @endif
         </div>
         <div class="p-5 flex-1 flex flex-col">
