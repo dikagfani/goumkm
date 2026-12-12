@@ -154,8 +154,15 @@ $paySel = $langSel ? $langSel->pembayarans()->latest()->first() : null;
         @csrf
         <button class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-6 py-2 rounded-full font-medium">Tolak</button>
       </form>
+
+      @endif
+      <form method="POST" action="{{ route('admin.kelola.umkm.delete', $selectedUmkm->id_umkm) }}"
+        onsubmit="return confirm('YAKIN HAPUS \'{{ $selectedUmkm->nama_umkm }}\'? Seluruh langganan, pembayaran, dan foto akan ikut terhapus permanen.')">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-full font-medium">Hapus UMKM</button>
+      </form>
     </div>
-    @endif
   </div>
 </div>
 @else

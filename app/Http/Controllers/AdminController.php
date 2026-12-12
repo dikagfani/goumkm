@@ -170,4 +170,36 @@ class AdminController extends Controller
             'Content-Disposition' => 'inline; filename="' . $filename . '"',
         ]);
     }
+
+    public function hapusUMKM($id)
+    {
+        $umkm = UMKM::with(['langganans.pembayarans', 'fotoUmkms'])->findOrFail($id);
+
+        DB::transaction(function () use ($umkm) {
+            // 1. Hapus file bukti transfer (storage private)
+            foreach ($umkm->langganans as $lg) {
+                foreach ($lg->pembayarans as $pay) {
+                    $bukti = storage_path('app/bukti/' . $pay->bukti_pembayaran);
+                    if (file_exists($bukti)) unlink($bukti);
+                }
+                $lg->pembayarans()->delete();   // hapus pembayaran
+            }
+            // 2. Hapus langganan
+            $umkm->langganans()->delete();
+
+            // 3. Hapus file foto (public)
+            foreach ($umkm->fotoUmkms as $foto) {
+                $path = public_path('uploads/foto/' . $foto->nama_file);
+                if (file_exists($path)) unlink($path);
+            }
+            // 4. Hapus foto
+            $umkm->fotoUmkms()->delete();
+
+            // 5. Hapus UMKM
+            $umkm->delete();
+        });
+
+        return redirect()->route('admin.kelola.umkm')
+            ->with('success', "UMKM '{$umkm->nama_umkm}' dan seluruh datanya telah dihapus.");
+    }
 }

@@ -17,7 +17,7 @@ Route::get('/umkm/{id}', [PortalController::class, 'detail'])
 
 
 Route::get('/umkm/{id}', [PortalController::class, 'detail'])
-    ->whereNumber('id')     
+    ->whereNumber('id')
     ->name('umkm.detail');
 
 // Autentikasi
@@ -69,6 +69,8 @@ Route::middleware(['admin'])->group(function () {
     Route::post('/admin/kategori', [KategoriController::class, 'store'])->name('admin.kategori.store');
     Route::put('/admin/kategori/{id}', [KategoriController::class, 'update'])->name('admin.kategori.update');
     Route::delete('/admin/kategori/{id}', [KategoriController::class, 'destroy'])->name('admin.kategori.destroy');
+
+    Route::delete('/admin/kelola-umkm/{id}', [AdminController::class, 'hapusUMKM'])->name('admin.kelola.umkm.delete');
 });
 
 Route::get('/bukti/{filename}', [AdminController::class, 'lihatBukti'])
